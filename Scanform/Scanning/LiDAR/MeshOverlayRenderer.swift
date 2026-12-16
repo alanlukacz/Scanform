@@ -83,8 +83,13 @@ final class MeshOverlayRenderer {
         case .fill:
             material.blending = .transparent(opacity: .init(floatLiteral: 0.33))
         case .wireframe:
-            material.blending = .transparent(opacity: .init(floatLiteral: 0.85))
-            material.triangleFillMode = .lines
+            if #available(iOS 18.0, *) {
+                material.blending = .transparent(opacity: .init(floatLiteral: 0.85))
+                material.triangleFillMode = .lines
+            } else {
+                // Line rendering of UnlitMaterial requires iOS 18 – use a lighter fill on iOS 17.
+                material.blending = .transparent(opacity: .init(floatLiteral: 0.18))
+            }
         }
         return material
     }

@@ -1,6 +1,7 @@
 import ARKit
 import Foundation
 import RealityKit
+import SwiftUI
 import UIKit
 #if canImport(RoomPlan)
 import RoomPlan
