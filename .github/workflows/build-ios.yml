@@ -4,6 +4,9 @@ on:
   push:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: macos-15-intel
@@ -49,6 +52,16 @@ jobs:
         with:
           name: Scanform-ipa
           path: Scanform.ipa
+
+      - name: Zapisz log w gałęzi ci-logs
+        if: always()
+        run: |
+          mkdir -p /tmp/ci && cp build.log /tmp/ci/build.log || true
+          grep -E "error:" build.log | sort -u > /tmp/ci/errors.txt || true
+          cd /tmp/ci && git init -q && git checkout -q -b ci-logs
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com add -A
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "log ${{ github.sha }}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" ci-logs
 
       - name: Udostępnij log
         if: always()
