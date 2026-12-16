@@ -1,0 +1,58 @@
+name: Build iOS (.ipa)
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 60
+    steps:
+      - name: Pobierz kod
+        uses: actions/checkout@v4
+
+      - name: Wybierz najnowszy Xcode
+        uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
+
+      - name: Kompilacja (bez podpisu)
+        run: |
+          set -o pipefail
+          xcodebuild -version
+          xcodebuild \
+            -project Scanform.xcodeproj \
+            -target Scanform \
+            -configuration Release \
+            -sdk iphoneos \
+            SYMROOT="$PWD/build" \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            build 2>&1 | tee build.log
+
+      - name: Lista błędów (do wklejenia w czacie)
+        if: failure()
+        run: |
+          echo "===== BŁĘDY KOMPILACJI ====="
+          grep -E "error:" build.log | sort -u | head -100 || true
+
+      - name: Spakuj .ipa
+        run: |
+          mkdir -p Payload
+          cp -R build/Release-iphoneos/Scanform.app Payload/
+          zip -qry Scanform.ipa Payload
+
+      - name: Udostępnij .ipa
+        uses: actions/upload-artifact@v4
+        with:
+          name: Scanform-ipa
+          path: Scanform.ipa
+
+      - name: Udostępnij log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-log
+          path: build.log
