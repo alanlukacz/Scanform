@@ -1,0 +1,426 @@
+Command line invocation:
+    /Applications/Xcode_26.3.app/Contents/Developer/usr/bin/xcodebuild -project Scanform.xcodeproj -target Scanform -configuration Release -sdk iphoneos SYMROOT=/Users/runner/work/Scanform/Scanform/build CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY= build
+
+Build settings from command line:
+    CODE_SIGN_IDENTITY = 
+    CODE_SIGNING_ALLOWED = NO
+    CODE_SIGNING_REQUIRED = NO
+    SDKROOT = iphoneos26.2
+    SYMROOT = /Users/runner/work/Scanform/Scanform/build
+
+note: Using codesigning identity override: 
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+ComputeTargetDependencyGraph
+note: Building targets in dependency order
+note: Target dependency graph (1 target)
+    Target 'Scanform' in project 'Scanform' (no dependencies)
+
+GatherProvisioningInputs
+
+CreateBuildDescription
+
+ExecuteExternalTool /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.2.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode_26.3.app/Contents/Developer/usr/bin/actool --print-asset-tag-combinations --output-format xml1 /Users/runner/work/Scanform/Scanform/Scanform/Assets.xcassets
+
+ExecuteExternalTool /Applications/Xcode_26.3.app/Contents/Developer/usr/bin/actool --version --output-format xml1
+
+ExecuteExternalTool /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version
+
+ExecuteExternalTool /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
+
+Build description signature: c7e976e48973db1b682c049645693c05
+Build description path: /Users/runner/work/Scanform/Scanform/build/XCBuildData/c7e976e48973db1b682c049645693c05.xcbuilddata
+ClangStatCache /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.2.sdk /var/folders/kv/x00mssp103lc4kl5y1j8gn_h0000gn/C/com.apple.DeveloperTools/26.3-17C529/Xcode/SDKStatCaches.noindex/iphoneos26.2-23C57-2dd23b4ebda140f7210d155ff1243552.sdkstatcache
+    cd /Users/runner/work/Scanform/Scanform/Scanform.xcodeproj
+    /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.2.sdk -o /var/folders/kv/x00mssp103lc4kl5y1j8gn_h0000gn/C/com.apple.DeveloperTools/26.3-17C529/Xcode/SDKStatCaches.noindex/iphoneos26.2-23C57-2dd23b4ebda140f7210d155ff1243552.sdkstatcache
+
+CreateBuildDirectory /Users/runner/work/Scanform/Scanform/build
+    cd /Users/runner/work/Scanform/Scanform/Scanform.xcodeproj
+    builtin-create-build-directory /Users/runner/work/Scanform/Scanform/build
+
+CreateBuildDirectory /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules
+    cd /Users/runner/work/Scanform/Scanform/Scanform.xcodeproj
+    builtin-create-build-directory /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules
+
+CreateBuildDirectory /Users/runner/work/Scanform/Scanform/build/Release-iphoneos
+    cd /Users/runner/work/Scanform/Scanform/Scanform.xcodeproj
+    builtin-create-build-directory /Users/runner/work/Scanform/Scanform/build/Release-iphoneos
+
+WriteAuxiliaryFile /Users/runner/work/Scanform/Scanform/build/Scanform.build/Release-iphoneos/Scanform-076c6da9b3b125a0426e0f727e7d539a-VFS-iphoneos/all-product-headers.yaml
+    cd /Users/runner/work/Scanform/Scanform/Scanform.xcodeproj
+    write-file /Users/runner/work/Scanform/Scanform/build/Scanform.build/Release-iphoneos/Scanform-076c6da9b3b125a0426e0f727e7d539a-VFS-iphoneos/all-product-headers.yaml
+
+CreateBuildDirectory /Users/runner/work/Scanform/Scanform/build/ExplicitPrecompiledModules
+    cd /Users/runner/work/Scanform/Scanform/Scanform.xcodeproj
+    builtin-create-build-directory /Users/runner/work/Scanform/Scanform/build/ExplicitPrecompiledModules
+
+CreateBuildDirectory /Users/runner/work/Scanform/Scanform/build/EagerLinkingTBDs/Release-iphoneos
+    cd /Users/runner/work/Scanform/Scanform/Scanform.xcodeproj
+    builtin-create-build-directory /Users/runner/work/Scanform/Scanform/build/EagerLinkingTBDs/Release-iphoneos
+
+WriteAuxiliaryFile /Users/runner/work/Scanform/Scanform/build/Scanform.build/Release-iphoneos/Scanform.build/Scanform.hmap (in target 'Scanform' from project 'Scanform')
+    cd /Users/runner/work/Scanform/Scanform
+    write-file /Users/runner/work/Scanform/Scanform/build/Scanform.build/Release-iphoneos/Scanform.build/Scanform.hmap
+
+WriteAuxiliaryFile /Users/runner/work/Scanform/Scanform/build/Scanform.build/Release-iphoneos/Scanform.build/empty-Scanform.plist (in target 'Scanform' from project 'Scanform')
+    cd /Users/runner/work/Scanform/Scanform
+    write-file /Users/runner/work/Scanform/Scanform/build/Scanform.build/Release-iphoneos/Scanform.build/empty-Scanform.plist
+
+WriteAuxiliaryFile /Users/runner/work/Scanform/Scanform/build/Scanform.build/Release-iphoneos/Scanform.build/Scanform.DependencyStaticMetadataFileList (in target 'Scanform' from project 'Scanform')
+    cd /Users/runner/work/Scanform/Scanform
+    write-file /Users/runner/work/Scanform/Scanform/build/Scanform.build/Release-iphoneos/Scanform.build/Scanform.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/Scanform/Scanform/build/Scanform.build/Release-iphoneos/Scanform.build/Scanform.DependencyMetadataFileList (in target 'Scanform' from project 'Scanform')
+    cd /Users/runner/work/Scanform/Scanform
+    write-file /Users/runner/work/Scanform/Scanform/build/Scanform.build/Release-iphoneos/Scanform.build/Scanform.DependencyMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/Scanform/Scanform/build/Scanform.build/Release-iphoneos/Scanform.build/Scanform-project-headers.hmap (in target 'Scanform' from project 'Scanform')
+    cd /Users/runner/work/Scanform/Scanform
+    write-file /Users/runner/work/Scanform/Scanform/build/Scanform.build/Release-iphoneos/Scanform.build/Scanform-project-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/Scanform/Scanform/build/Scanform.build/Release-iphoneos/Scanform.build/Scanform-own-target-headers.hmap (in target 'Scanform' from project 'Scanform')
+    cd /Users/runner/work/Scanform/Scanform
+    write-file /Users/runner/work/Scanform/Scanform/build/Scanform.build/Release-iphoneos/Scanform.build/Scanform-own-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/Scanform/Scanform/build/Scanform.build/Release-iphoneos/Scanform.build/Scanform-generated-files.hmap (in target 'Scanform' from project 'Scanform')
+    cd /Users/runner/work/Scanform/Scanform
+    write-file /Users/runner/work/Scanform/Scanform/build/Scanform.build/Release-iphoneos/Scanform.build/Scanform-generated-files.hmap
+
+WriteAuxiliaryFile /Users/runner/work/Scanform/Scanform/build/Scanform.build/Release-iphoneos/Scanform.build/Scanform-all-target-headers.hmap (in target 'Scanform' from project 'Scanform')
+    cd /Users/runner/work/Scanform/Scanform
+    write-file /Users/runner/work/Scanform/Scanform/build/Scanform.build/Release-iphoneos/Scanform.build/Scanform-all-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/Scanform/Scanform/build/Scanform.build/Release-iphoneos/Scanform.build/Scanform-all-non-framework-target-headers.hmap (in target 'Scanform' from project 'Scanform')
+    cd /Users/runner/work/Scanform/Scanform
+    write-file /Users/runner/work/Scanform/Scanform/build/Scanform.build/Release-iphoneos/Scanform.build/Scanform-all-non-framework-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/Scanform/Scanform/build/Scanform.build/Release-iphoneos/Scanform.build/Objects-normal/arm64/Scanform_const_extract_protocols.json (in target 'Scanform' from project 'Scanform')
+    cd /Users/runner/work/Scanform/Scanform
+    write-file /Users/runner/work/Scanform/Scanform/build/Scanform.build/Release-iphoneos/Scanform.build/Objects-normal/arm64/Scanform_const_extract_protocols.json
+
+WriteAuxiliaryFile /Users/runner/work/Scanform/Scanform/build/Scanform.build/Release-iphoneos/Scanform.build/Objects-normal/arm64/Scanform.SwiftFileList (in target 'Scanform' from project 'Scanform')
+    cd /Users/runner/work/Scanform/Scanform
+    write-file /Users/runner/work/Scanform/Scanform/build/Scanform.build/Release-iphoneos/Scanform.build/Objects-normal/arm64/Scanform.SwiftFileList
+
+WriteAuxiliaryFile /Users/runner/work/Scanform/Scanform/build/Scanform.build/Release-iphoneos/Scanform.build/Objects-normal/arm64/Scanform.SwiftConstValuesFileList (in target 'Scanform' from project 'Scanform')
+    cd /Users/runner/work/Scanform/Scanform
+    write-file /Users/runner/work/Scanform/Scanform/build/Scanform.build/Release-iphoneos/Scanform.build/Objects-normal/arm64/Scanform.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /Users/runner/work/Scanform/Scanform/build/Scanform.build/Release-iphoneos/Scanform.build/Objects-normal/arm64/Scanform.LinkFileList (in target 'Scanform' from project 'Scanform')
+    cd /Users/runner/work/Scanform/Scanform
+    write-file /Users/runner/work/Scanform/Scanform/build/Scanform.build/Release-iphoneos/Scanform.build/Objects-normal/arm64/Scanform.LinkFileList
+
+WriteAuxiliaryFile /Users/runner/work/Scanform/Scanform/build/Scanform.build/Release-iphoneos/Scanform.build/Objects-normal/arm64/Scanform-OutputFileMap.json (in target 'Scanform' from project 'Scanform')
+    cd /Users/runner/work/Scanform/Scanform
+    write-file /Users/runner/work/Scanform/Scanform/build/Scanform.build/Release-iphoneos/Scanform.build/Objects-normal/arm64/Scanform-OutputFileMap.json
+
+MkDir /Users/runner/work/Scanform/Scanform/build/Release-iphoneos/Scanform.app (in target 'Scanform' from project 'Scanform')
+    cd /Users/runner/work/Scanform/Scanform
+    /bin/mkdir -p /Users/runner/work/Scanform/Scanform/build/Release-iphoneos/Scanform.app
+
+MkDir /Users/runner/work/Scanform/Scanform/build/Scanform.build/Release-iphoneos/Scanform.build/assetcatalog_output/unthinned (in target 'Scanform' from project 'Scanform')
+    cd /Users/runner/work/Scanform/Scanform
+    /bin/mkdir -p /Users/runner/work/Scanform/Scanform/build/Scanform.build/Release-iphoneos/Scanform.build/assetcatalog_output/unthinned
+
+MkDir /Users/runner/work/Scanform/Scanform/build/Scanform.build/Release-iphoneos/Scanform.build/assetcatalog_output/thinned (in target 'Scanform' from project 'Scanform')
+    cd /Users/runner/work/Scanform/Scanform
+    /bin/mkdir -p /Users/runner/work/Scanform/Scanform/build/Scanform.build/Release-iphoneos/Scanform.build/assetcatalog_output/thinned
+
+GenerateAssetSymbols /Users/runner/work/Scanform/Scanform/Scanform/Assets.xcassets (in target 'Scanform' from project 'Scanform')
+    cd /Users/runner/work/Scanform/Scanform
+    /Applications/Xcode_26.3.app/Contents/Developer/usr/bin/actool /Users/runner/work/Scanform/Scanform/Scanform/Assets.xcassets --compile /Users/runner/work/Scanform/Scanform/build/Release-iphoneos/Scanform.app --output-format human-readable-text --notices --warnings --export-dependency-info /Users/runner/work/Scanform/Scanform/build/Scanform.build/Release-iphoneos/Scanform.build/assetcatalog_dependencies --output-partial-info-plist /Users/runner/work/Scanform/Scanform/build/Scanform.build/Release-iphoneos/Scanform.build/assetcatalog_generated_info.plist --app-icon AppIcon --accent-color AccentColor --compress-pngs --enable-on-demand-resources YES --development-region pl --target-device iphone --minimum-deployment-target 17.0 --platform iphoneos --bundle-identifier com.alanlukacz.scanform --generate-swift-asset-symbols /Users/runner/work/Scanform/Scanform/build/Scanform.build/Release-iphoneos/Scanform.build/DerivedSources/GeneratedAssetSymbols.swift --generate-objc-asset-symbols /Users/runner/work/Scanform/Scanform/build/Scanform.build/Release-iphoneos/Scanform.build/DerivedSources/GeneratedAssetSymbols.h --generate-asset-symbol-index /Users/runner/work/Scanform/Scanform/build/Scanform.build/Release-iphoneos/Scanform.build/DerivedSources/GeneratedAssetSymbols-Index.plist
+/* com.apple.actool.compilation-results */
+/Users/runner/work/Scanform/Scanform/build/Scanform.build/Release-iphoneos/Scanform.build/DerivedSources/GeneratedAssetSymbols-Index.plist
+/Users/runner/work/Scanform/Scanform/build/Scanform.build/Release-iphoneos/Scanform.build/DerivedSources/GeneratedAssetSymbols.h
+/Users/runner/work/Scanform/Scanform/build/Scanform.build/Release-iphoneos/Scanform.build/DerivedSources/GeneratedAssetSymbols.swift
+
+
+CompileAssetCatalogVariant thinned /Users/runner/work/Scanform/Scanform/build/Release-iphoneos/Scanform.app /Users/runner/work/Scanform/Scanform/Scanform/Assets.xcassets (in target 'Scanform' from project 'Scanform')
+    cd /Users/runner/work/Scanform/Scanform
+    /Applications/Xcode_26.3.app/Contents/Developer/usr/bin/actool /Users/runner/work/Scanform/Scanform/Scanform/Assets.xcassets --compile /Users/runner/work/Scanform/Scanform/build/Scanform.build/Release-iphoneos/Scanform.build/assetcatalog_output/thinned --output-format human-readable-text --notices --warnings --export-dependency-info /Users/runner/work/Scanform/Scanform/build/Scanform.build/Release-iphoneos/Scanform.build/assetcatalog_dependencies_thinned --output-partial-info-plist /Users/runner/work/Scanform/Scanform/build/Scanform.build/Release-iphoneos/Scanform.build/assetcatalog_generated_info.plist_thinned --app-icon AppIcon --accent-color AccentColor --compress-pngs --enable-on-demand-resources YES --development-region pl --target-device iphone --minimum-deployment-target 17.0 --platform iphoneos
+/* com.apple.actool.compilation-results */
+/Users/runner/work/Scanform/Scanform/build/Scanform.build/Release-iphoneos/Scanform.build/assetcatalog_generated_info.plist_thinned
+/Users/runner/work/Scanform/Scanform/build/Scanform.build/Release-iphoneos/Scanform.build/assetcatalog_output/thinned/AppIcon60x60@2x.png
+/Users/runner/work/Scanform/Scanform/build/Scanform.build/Release-iphoneos/Scanform.build/assetcatalog_output/thinned/AppIcon76x76@2x~ipad.png
+/Users/runner/work/Scanform/Scanform/build/Scanform.build/Release-iphoneos/Scanform.build/assetcatalog_output/thinned/Assets.car
+
+
+SwiftDriver Scanform normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Scanform' from project 'Scanform')
+    cd /Users/runner/work/Scanform/Scanform
+    builtin-SwiftDriver -- /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Scanform -O -whole-module-optimization -enforce-exclusivity\=checked @/Users/runner/work/Scanform/Scanform/build/Scanform.build/Release-iphoneos/Scanform.build/Objects-normal/arm64/Scanform.SwiftFileList -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.2.sdk -target arm64-apple-ios17.0 -g -Xfrontend -serialize-debugging-options -swift-version 5 -I /Users/runner/work/Scanform/Scanform/build/Release-iphoneos -F /Users/runner/work/Scanform/Scanform/build/Release-iphoneos -emit-localized-strings -emit-localized-strings-path /Users/runner/work/Scanform/Scanform/build/Scanform.build/Release-iphoneos/Scanform.build/Objects-normal/arm64 -c -num-threads 4 -Xcc -ivfsstatcache -Xcc /var/folders/kv/x00mssp103lc4kl5y1j8gn_h0000gn/C/com.apple.DeveloperTools/26.3-17C529/Xcode/SDKStatCaches.noindex/iphoneos26.2-23C57-2dd23b4ebda140f7210d155ff1243552.sdkstatcache -output-file-map /Users/runner/work/Scanform/Scanform/build/Scanform.build/Release-iphoneos/Scanform.build/Objects-normal/arm64/Scanform-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/Scanform/Scanform/build/Scanform.build/Release-iphoneos/Scanform.build/Objects-normal/arm64/Scanform.swiftmodule -validate-clang-modules-once -clang-build-session-file /var/folders/kv/x00mssp103lc4kl5y1j8gn_h0000gn/C/org.llvm.clang/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/Scanform/Scanform/build/Scanform.build/Release-iphoneos/Scanform.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/Scanform/Scanform/build/Scanform.build/Release-iphoneos/Scanform.build/Objects-normal/arm64/Scanform_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/Scanform/Scanform/build/Scanform.build/Release-iphoneos/Scanform.build/Scanform-generated-files.hmap -Xcc -I/Users/runner/work/Scanform/Scanform/build/Scanform.build/Release-iphoneos/Scanform.build/Scanform-own-target-headers.hmap -Xcc -I/Users/runner/work/Scanform/Scanform/build/Scanform.build/Release-iphoneos/Scanform.build/Scanform-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/Scanform/Scanform/build/Scanform.build/Release-iphoneos/Scanform.build/Scanform-project-headers.hmap -Xcc -I/Users/runner/work/Scanform/Scanform/build/Release-iphoneos/include -Xcc -I/Users/runner/work/Scanform/Scanform/build/Scanform.build/Release-iphoneos/Scanform.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/Scanform/Scanform/build/Scanform.build/Release-iphoneos/Scanform.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/Scanform/Scanform/build/Scanform.build/Release-iphoneos/Scanform.build/DerivedSources -emit-objc-header -emit-objc-header-path /Users/runner/work/Scanform/Scanform/build/Scanform.build/Release-iphoneos/Scanform.build/Objects-normal/arm64/Scanform-Swift.h -working-directory /Users/runner/work/Scanform/Scanform -no-emit-module-separately-wmo
+
+SwiftDriver\ Compilation Scanform normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Scanform' from project 'Scanform')
+    cd /Users/runner/work/Scanform/Scanform
+    builtin-Swift-Compilation -- /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Scanform -O -whole-module-optimization -enforce-exclusivity\=checked @/Users/runner/work/Scanform/Scanform/build/Scanform.build/Release-iphoneos/Scanform.build/Objects-normal/arm64/Scanform.SwiftFileList -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.2.sdk -target arm64-apple-ios17.0 -g -Xfrontend -serialize-debugging-options -swift-version 5 -I /Users/runner/work/Scanform/Scanform/build/Release-iphoneos -F /Users/runner/work/Scanform/Scanform/build/Release-iphoneos -emit-localized-strings -emit-localized-strings-path /Users/runner/work/Scanform/Scanform/build/Scanform.build/Release-iphoneos/Scanform.build/Objects-normal/arm64 -c -num-threads 4 -Xcc -ivfsstatcache -Xcc /var/folders/kv/x00mssp103lc4kl5y1j8gn_h0000gn/C/com.apple.DeveloperTools/26.3-17C529/Xcode/SDKStatCaches.noindex/iphoneos26.2-23C57-2dd23b4ebda140f7210d155ff1243552.sdkstatcache -output-file-map /Users/runner/work/Scanform/Scanform/build/Scanform.build/Release-iphoneos/Scanform.build/Objects-normal/arm64/Scanform-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/Scanform/Scanform/build/Scanform.build/Release-iphoneos/Scanform.build/Objects-normal/arm64/Scanform.swiftmodule -validate-clang-modules-once -clang-build-session-file /var/folders/kv/x00mssp103lc4kl5y1j8gn_h0000gn/C/org.llvm.clang/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/Scanform/Scanform/build/Scanform.build/Release-iphoneos/Scanform.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/Scanform/Scanform/build/Scanform.build/Release-iphoneos/Scanform.build/Objects-normal/arm64/Scanform_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/Scanform/Scanform/build/Scanform.build/Release-iphoneos/Scanform.build/Scanform-generated-files.hmap -Xcc -I/Users/runner/work/Scanform/Scanform/build/Scanform.build/Release-iphoneos/Scanform.build/Scanform-own-target-headers.hmap -Xcc -I/Users/runner/work/Scanform/Scanform/build/Scanform.build/Release-iphoneos/Scanform.build/Scanform-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/Scanform/Scanform/build/Scanform.build/Release-iphoneos/Scanform.build/Scanform-project-headers.hmap -Xcc -I/Users/runner/work/Scanform/Scanform/build/Release-iphoneos/include -Xcc -I/Users/runner/work/Scanform/Scanform/build/Scanform.build/Release-iphoneos/Scanform.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/Scanform/Scanform/build/Scanform.build/Release-iphoneos/Scanform.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/Scanform/Scanform/build/Scanform.build/Release-iphoneos/Scanform.build/DerivedSources -emit-objc-header -emit-objc-header-path /Users/runner/work/Scanform/Scanform/build/Scanform.build/Release-iphoneos/Scanform.build/Objects-normal/arm64/Scanform-Swift.h -working-directory /Users/runner/work/Scanform/Scanform -no-emit-module-separately-wmo
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/_AvailabilityInternal-5SUGGT3MDP26IBZXR9W1W7Q78.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/_Builtin_float-C13ALCDQ1DKR2NDWIW6REQ1DU.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/_Builtin_stddef-40O172VR8GQGSU9NJZDLLHDYV.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/ptrauth-1VE0WEIWRDOAHAZJ74HTIW16Y.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/GroupActivities-BVPJXGLYKIIR5OFW9MYNYQGX3.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/ptrcheck-64MZMYCF2L55X8YY6ZVCG72OP.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/_Builtin_stdbool-20J52EFQ10MPAFD8C9MUYPA3G.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/_SwiftConcurrencyShims-NQNJGBOX2D9OFWIX1Q65PHNQ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/_DarwinFoundation1-4Y7JKTSUBR3CVNX089HMCZW58.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/DeveloperToolsSupport-9TAAH1P6DMWIY8VZOMLXHBW0U.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/_Builtin_stdarg-427KYINW15YEV3UI4XPWHZV7Z.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/SwiftShims-4JCGEB4CUC343O6WRNP6PV4MM.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/_Builtin_limits-9L2EQ5UP47FQU7WAZAH5LM16B.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/_DarwinFoundation2-8BO2L58GSXFU5AS6F8WG6Z7ZL.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/_Builtin_tgmath-94U0YDWAOJ4GQG2WOY43E62P6.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/_Builtin_stdint-5FI7UQPTXXPFBLFAJZARY39SN.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/sys_types-2VM5J2OPJ00Y0S3E1BCBWQNQ1.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/_Builtin_stdatomic-9D6VS2S4WPBR2CH8V00D65UJX.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/_Builtin_intrinsics-3Q2AED1VU8YQJRRGR1N3JZETP.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/_DarwinFoundation3-1GEEA5M5EAMCF8T8T33L36WVX.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/_Builtin_inttypes-64XI7RDMOO5TIDMWRQIIGDKAN.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/Darwin-E9VKUV7BQXSHDJ0H6NFPQFIJO.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/simd-7IJA8KPJID4QQD9A5COVK41J8.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/ObjectiveC-AWSRDT82HWTZ5Q6XW47SS3K87.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/MachO-83U0IRRXZELHLK2A3NYLVGXAC.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/os_object-91T2YGCL0OUAK5LCO2CVAJAJ4.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/os_workgroup-5HULN3QXMUI5OXSEI85GTUOR2.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/Dispatch-1A3L4EZVMCZQHI308COC4CH5J.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/dnssd-18X2ZVSRT64NA2WEB05ZOH0U1.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/CoreFoundation-1B9RX3K76V0VTH71X6SGGW2C3.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/XPC-5KTBVO860GDO4VX1CZMK92MTD.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/os-ADMNNZOJQ7UJCGZICAKHHEP9R.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/CFNetwork-CL1CKTUYLBQHHK8G7M8FO5RAH.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/CoreServices-BBPJ8BDBV7UDFV85MHWF5RHVV.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/CoreGraphics-AM1DP47VCPMZ2FY0V5RGZMC43.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/Security-3ME7ZJGEQ48AHJQCB3MK7VA9Y.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/CoreAudioTypes-8HXZ05NARDBT14UJ1VL48WA0Q.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/CoreText-30PD0OBQA8PYYWQJZAHTYI0KZ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/ImageIO-DG9IHNC5MCLJDDSJK5SOQB8PE.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/Foundation-9KKEUH0P22VW5D2Z1CDV0QRIH.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/CoreAudio-8XRSN2V61DWCSR5RMUWX1JL8Q.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/Spatial-3IDW6IXI4AFBW93OD895Z6I7J.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/CoreHaptics-389TOP2SNG5MM7MA3HIFLGXMN.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/CoreData-1EDMOKDWI8HCKMK2CUBCP3GDQ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/Network-996WKS5A5Y2R059Z1ITZ9LX3W.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/DataDetection-7USI2JSMF3G2C9QTCRYLPMQCO.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/UserNotifications-EWKAS5LZV57AA0CRTSPSFFWM9.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/Accessibility-7CFUK7S1D9UHYE7U16WRG02LU.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/CoreTransferable-5D2WQ2H676Z0O763PP5SW1P67.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/IOSurface-73O7AF3WJA7RZPK25WCT8A2A5.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/UIUtilities-HEJ9DE9355LKTKP951AZHPMV.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/FileProvider-63O8JCHHB1VDAKPW4M8J2K6KQ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/UniformTypeIdentifiers-9KZ9R18IER903LXMBAS51DU0C.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/CoreMIDI-8YKN6S7CHHZAQ2RCHWXXKGBIT.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/Metal-72HV92LO6GO1NXRSWHXC7ZFJS.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/OpenGLES-6CQIOK9URA2B66MTVPCZ1KJNU.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/ModelIO-84UV6BR2GYM8P36C8YO9HI1H2.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/AudioToolbox-153B0X8F2IYXMHDMN0WEOG4VQ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/AVRouting-4ELTIJHZ7H3Q04YMR0NEH45KN.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/_LocationEssentials-23VDYKHAAKAJ0A1V2PX9GOMCD.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/RoomPlan-B48SMOEWXHB5YGPIPST27DMH7.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/CoreLocation-A3S59DW5H8P4S4QZYU32D69I4.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/CoreVideo-F4P84MKMLW6KB7PZOMRXJZU4G.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/MetalPerformanceShaders-1NTLYQMQ74QKY1U50T9OY2ZXA.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/LocalAuthentication-EDWJGLZHFI3CHY6CGQ2JN5OGN.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/CoreMotion-EAFVJTKVK7Z9P1RMF3DKVOLPG.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/CoreImage-1TBJP2PTYVR7RFEMTKTBOD7DU.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/Accelerate-9DKDLEFTJX38I265BCIXO6FWH.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/QuartzCore-B116U171QJYL9Z0V369VP8QPF.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/CoreML-4V0FRKUXQHZPHELZP9K3D7RMD.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/CoreMedia-ALYX9ZHYOSRCMPR78Z8I7044J.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/SwiftUICore-3O18WRVPSKC3ZEORJNSWO0V9P.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/Symbols-7IC3GT6BLTXQAQ37OBCTKNO03.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/OSLog-WGF656RU7N0D9NOHHY56TOWR.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/UIKit-9NJMBD3DZ2G40JX5TPYSKID7R.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/Vision-1KH9UOD2J9ITNIWDQIG9294J3.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/AVFAudio-27MO5PL9784E1DK4DZ3FKCQT.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/MediaToolbox-A10XTQRICN5XMMV0OA5KUSKA1.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/CloudKit-N62A6J2UEVDAWLE6N327CT0F.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/AVFoundation-8GNR1UAYQKWQF4JOQYYJH1J7T.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/MultipeerConnectivity-48XCHIX5MZ5WHC0WQTJAJMZ1B.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/GLKit-8SVGBR1XNB238UHLLCVTV6IP0.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/SwiftUI-7OMZAD3AG7M3WRV3NK1R1IM14.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/GameController-CWQBVEU4CJQ2AW1Q6F5IIDL84.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/MetalKit-BD4XP6SC9QPQBJFOP4RXVF66F.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/SceneKit-CLC3X3HI4ZJKEQE6QW7WMSD57.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/SpriteKit-CHDQXUHK1Y6IL2W1AXMT6K1EP.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/ARKit-48DLVQMS13YIADASY9JNNEN7U.pcm
+
+SwiftCompile normal arm64 Compiling\ AppRouter.swift,\ RootView.swift,\ ScanformApp.swift,\ AppSettings.swift,\ CameraPermission.swift,\ DeviceCapabilities.swift,\ FileStorage.swift,\ Formatters.swift,\ Haptics.swift,\ MathExtensions.swift,\ Components.swift,\ ShareSheet.swift,\ Theme.swift,\ ByteBuffer.swift,\ ExportOptions.swift,\ ModelExporter.swift,\ ModelWriters.swift,\ ZipStoreWriter.swift,\ CommonViews.swift,\ EditorPanels.swift,\ EditorView.swift,\ EditorViewModel.swift,\ ExportSheet.swift,\ HomeView.swift,\ ProjectsView.swift,\ MeshScanView.swift,\ ObjectCaptureFlowView.swift,\ RoomScanView.swift,\ ScanHubView.swift,\ ScanSessionContainer.swift,\ SettingsView.swift,\ BoundingBox.swift,\ Measurement.swift,\ ScanMesh.swift,\ ScanMeshIO.swift,\ ScanMode.swift,\ ScanProject.swift,\ ImageUtils.swift,\ MeshAnalyzer.swift,\ MeshCleanup.swift,\ MeshEditor.swift,\ MeshProcessor.swift,\ MeshTexturer.swift,\ ModelImporter.swift,\ ProjectStore.swift,\ ThumbnailRenderer.swift,\ CoverageTracker.swift,\ KeyframeCollector.swift,\ MeshAnchorSnapshot.swift,\ MeshOverlayRenderer.swift,\ MeshScanViewModel.swift,\ ScanQualityAnalyzer.swift,\ TargetRegion.swift,\ ObjectCaptureViewModel.swift,\ RoomGeometryBuilder.swift,\ RoomScanViewModel.swift,\ ScanPreflight.swift,\ ModelSceneController.swift,\ SceneGeometryBuilder.swift,\ SceneOverlays.swift,\ GeneratedAssetSymbols.swift /Users/runner/work/Scanform/Scanform/Scanform/App/AppRouter.swift /Users/runner/work/Scanform/Scanform/Scanform/App/RootView.swift /Users/runner/work/Scanform/Scanform/Scanform/App/ScanformApp.swift /Users/runner/work/Scanform/Scanform/Scanform/Core/AppSettings.swift /Users/runner/work/Scanform/Scanform/Scanform/Core/CameraPermission.swift /Users/runner/work/Scanform/Scanform/Scanform/Core/DeviceCapabilities.swift /Users/runner/work/Scanform/Scanform/Scanform/Core/FileStorage.swift /Users/runner/work/Scanform/Scanform/Scanform/Core/Formatters.swift /Users/runner/work/Scanform/Scanform/Scanform/Core/Haptics.swift /Users/runner/work/Scanform/Scanform/Scanform/Core/MathExtensions.swift /Users/runner/work/Scanform/Scanform/Scanform/DesignSystem/Components.swift /Users/runner/work/Scanform/Scanform/Scanform/DesignSystem/ShareSheet.swift /Users/runner/work/Scanform/Scanform/Scanform/DesignSystem/Theme.swift /Users/runner/work/Scanform/Scanform/Scanform/Export/ByteBuffer.swift /Users/runner/work/Scanform/Scanform/Scanform/Export/ExportOptions.swift /Users/runner/work/Scanform/Scanform/Scanform/Export/ModelExporter.swift /Users/runner/work/Scanform/Scanform/Scanform/Export/ModelWriters.swift /Users/runner/work/Scanform/Scanform/Scanform/Export/ZipStoreWriter.swift /Users/runner/work/Scanform/Scanform/Scanform/Features/Common/CommonViews.swift /Users/runner/work/Scanform/Scanform/Scanform/Features/Editor/EditorPanels.swift /Users/runner/work/Scanform/Scanform/Scanform/Features/Editor/EditorView.swift /Users/runner/work/Scanform/Scanform/Scanform/Features/Editor/EditorViewModel.swift /Users/runner/work/Scanform/Scanform/Scanform/Features/Editor/ExportSheet.swift /Users/runner/work/Scanform/Scanform/Scanform/Features/Home/HomeView.swift /Users/runner/work/Scanform/Scanform/Scanform/Features/Projects/ProjectsView.swift /Users/runner/work/Scanform/Scanform/Scanform/Features/Scan/MeshScanView.swift /Users/runner/work/Scanform/Scanform/Scanform/Features/Scan/ObjectCaptureFlowView.swift /Users/runner/work/Scanform/Scanform/Scanform/Features/Scan/RoomScanView.swift /Users/runner/work/Scanform/Scanform/Scanform/Features/Scan/ScanHubView.swift /Users/runner/work/Scanform/Scanform/Scanform/Features/Scan/ScanSessionContainer.swift /Users/runner/work/Scanform/Scanform/Scanform/Features/Settings/SettingsView.swift /Users/runner/work/Scanform/Scanform/Scanform/Models/BoundingBox.swift /Users/runner/work/Scanform/Scanform/Scanform/Models/Measurement.swift /Users/runner/work/Scanform/Scanform/Scanform/Models/ScanMesh.swift /Users/runner/work/Scanform/Scanform/Scanform/Models/ScanMeshIO.swift /Users/runner/work/Scanform/Scanform/Scanform/Models/ScanMode.swift /Users/runner/work/Scanform/Scanform/Scanform/Models/ScanProject.swift /Users/runner/work/Scanform/Scanform/Scanform/Processing/ImageUtils.swift /Users/runner/work/Scanform/Scanform/Scanform/Processing/MeshAnalyzer.swift /Users/runner/work/Scanform/Scanform/Scanform/Processing/MeshCleanup.swift /Users/runner/work/Scanform/Scanform/Scanform/Processing/MeshEditor.swift /Users/runner/work/Scanform/Scanform/Scanform/Processing/MeshProcessor.swift /Users/runner/work/Scanform/Scanform/Scanform/Processing/MeshTexturer.swift /Users/runner/work/Scanform/Scanform/Scanform/Processing/ModelImporter.swift /Users/runner/work/Scanform/Scanform/Scanform/Projects/ProjectStore.swift /Users/runner/work/Scanform/Scanform/Scanform/Projects/ThumbnailRenderer.swift /Users/runner/work/Scanform/Scanform/Scanform/Scanning/LiDAR/CoverageTracker.swift /Users/runner/work/Scanform/Scanform/Scanform/Scanning/LiDAR/KeyframeCollector.swift /Users/runner/work/Scanform/Scanform/Scanform/Scanning/LiDAR/MeshAnchorSnapshot.swift /Users/runner/work/Scanform/Scanform/Scanform/Scanning/LiDAR/MeshOverlayRenderer.swift /Users/runner/work/Scanform/Scanform/Scanform/Scanning/LiDAR/MeshScanViewModel.swift /Users/runner/work/Scanform/Scanform/Scanform/Scanning/LiDAR/ScanQualityAnalyzer.swift /Users/runner/work/Scanform/Scanform/Scanform/Scanning/LiDAR/TargetRegion.swift /Users/runner/work/Scanform/Scanform/Scanform/Scanning/ObjectCapture/ObjectCaptureViewModel.swift /Users/runner/work/Scanform/Scanform/Scanform/Scanning/Room/RoomGeometryBuilder.swift /Users/runner/work/Scanform/Scanform/Scanform/Scanning/Room/RoomScanViewModel.swift /Users/runner/work/Scanform/Scanform/Scanform/Scanning/ScanPreflight.swift /Users/runner/work/Scanform/Scanform/Scanform/Viewer/ModelSceneController.swift /Users/runner/work/Scanform/Scanform/Scanform/Viewer/SceneGeometryBuilder.swift /Users/runner/work/Scanform/Scanform/Scanform/Viewer/SceneOverlays.swift /Users/runner/work/Scanform/Scanform/build/Scanform.build/Release-iphoneos/Scanform.build/DerivedSources/GeneratedAssetSymbols.swift /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.2/CoreMIDI.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.2/AVFAudio.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.2/GroupActivities.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.2/GLKit.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.2/Distributed.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.2/CoreLocation.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.2/CoreTransferable.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.2/SceneKit.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.2/Metal.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.2/CoreFoundation.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.2/Dispatch.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.2/Accessibility.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.2/OSLog.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.2/CoreText.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.2/_Builtin_float.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.2/os.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.2/Accelerate.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.2/Observation.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.2/simd.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.2/MetalKit.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.2/_SceneKit_SwiftUI.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.2/_DarwinFoundation2.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.2/DataDetection.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.2/GameController.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.2/_RealityKit_SwiftUI.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.2/LocalAuthentication.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.2/ARKit.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.2/CoreAudio.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.2/CoreVideo.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.2/Synchronization.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.2/ModelIO.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.2/System.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.2/SpriteKit.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.2/UIKit.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.2/_DarwinFoundation1.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.2/SwiftUICore.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.2/CoreData.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.2/SwiftUI.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.2/_DarwinFoundation3.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.2/QuartzCore.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.2/CoreGraphics.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.2/CryptoKit.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.2/ObjectiveC.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.2/UniformTypeIdentifiers.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.2/Spatial.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.2/Symbols.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.2/RoomPlan.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.2/Combine.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.2/Network.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.2/AVFoundation.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.2/DeveloperToolsSupport.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.2/CoreML.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.2/Foundation.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.2/Swift.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.2/_Concurrency.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.2/CoreMotion.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.2/AudioToolbox.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.2/RealityKit.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.2/XPC.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.2/Vision.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.2/Darwin.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.2/CoreImage.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.2/RealityFoundation.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.2/CloudKit.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.2/FileProvider.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.2/_StringProcessing.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.2/CoreMedia.swiftmodule/arm64e-apple-ios.swiftmodule /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/IOSurface-73O7AF3WJA7RZPK25WCT8A2A5.pcm /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/UIUtilities-HEJ9DE9355LKTKP951AZHPMV.pcm /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/_Builtin_stdarg-427KYINW15YEV3UI4XPWHZV7Z.pcm /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/_AvailabilityInternal-5SUGGT3MDP26IBZXR9W1W7Q78.pcm /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/SpriteKit-CHDQXUHK1Y6IL2W1AXMT6K1EP.pcm /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/_Builtin_inttypes-64XI7RDMOO5TIDMWRQIIGDKAN.pcm /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/MachO-83U0IRRXZELHLK2A3NYLVGXAC.pcm /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/SwiftUICore-3O18WRVPSKC3ZEORJNSWO0V9P.pcm /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/Spatial-3IDW6IXI4AFBW93OD895Z6I7J.pcm /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/UniformTypeIdentifiers-9KZ9R18IER903LXMBAS51DU0C.pcm /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/OSLog-WGF656RU7N0D9NOHHY56TOWR.pcm /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/ImageIO-DG9IHNC5MCLJDDSJK5SOQB8PE.pcm /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/Accelerate-9DKDLEFTJX38I265BCIXO6FWH.pcm /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/CoreData-1EDMOKDWI8HCKMK2CUBCP3GDQ.pcm /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/os_object-91T2YGCL0OUAK5LCO2CVAJAJ4.pcm /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/_DarwinFoundation2-8BO2L58GSXFU5AS6F8WG6Z7ZL.pcm /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/_Builtin_stddef-40O172VR8GQGSU9NJZDLLHDYV.pcm /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/CoreHaptics-389TOP2SNG5MM7MA3HIFLGXMN.pcm /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/_Builtin_stdbool-20J52EFQ10MPAFD8C9MUYPA3G.pcm /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/CoreGraphics-AM1DP47VCPMZ2FY0V5RGZMC43.pcm /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/QuartzCore-B116U171QJYL9Z0V369VP8QPF.pcm /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/_SwiftConcurrencyShims-NQNJGBOX2D9OFWIX1Q65PHNQ.pcm /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/CoreLocation-A3S59DW5H8P4S4QZYU32D69I4.pcm /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/Symbols-7IC3GT6BLTXQAQ37OBCTKNO03.pcm /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/_Builtin_float-C13ALCDQ1DKR2NDWIW6REQ1DU.pcm /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/FileProvider-63O8JCHHB1VDAKPW4M8J2K6KQ.pcm /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/LocalAuthentication-EDWJGLZHFI3CHY6CGQ2JN5OGN.pcm /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/_LocationEssentials-23VDYKHAAKAJ0A1V2PX9GOMCD.pcm /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/ptrauth-1VE0WEIWRDOAHAZJ74HTIW16Y.pcm /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/CFNetwork-CL1CKTUYLBQHHK8G7M8FO5RAH.pcm /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/_Builtin_stdatomic-9D6VS2S4WPBR2CH8V00D65UJX.pcm /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/ARKit-48DLVQMS13YIADASY9JNNEN7U.pcm /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/SwiftUI-7OMZAD3AG7M3WRV3NK1R1IM14.pcm /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/_Builtin_tgmath-94U0YDWAOJ4GQG2WOY43E62P6.pcm /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/os_workgroup-5HULN3QXMUI5OXSEI85GTUOR2.pcm /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/Accessibility-7CFUK7S1D9UHYE7U16WRG02LU.pcm /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/MetalKit-BD4XP6SC9QPQBJFOP4RXVF66F.pcm /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/Vision-1KH9UOD2J9ITNIWDQIG9294J3.pcm /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/CoreText-30PD0OBQA8PYYWQJZAHTYI0KZ.pcm /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/CoreAudio-8XRSN2V61DWCSR5RMUWX1JL8Q.pcm /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/SceneKit-CLC3X3HI4ZJKEQE6QW7WMSD57.pcm /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/GLKit-8SVGBR1XNB238UHLLCVTV6IP0.pcm /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/Metal-72HV92LO6GO1NXRSWHXC7ZFJS.pcm /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/dnssd-18X2ZVSRT64NA2WEB05ZOH0U1.pcm /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/Network-996WKS5A5Y2R059Z1ITZ9LX3W.pcm /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/CoreMedia-ALYX9ZHYOSRCMPR78Z8I7044J.pcm /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/os-ADMNNZOJQ7UJCGZICAKHHEP9R.pcm /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/GroupActivities-BVPJXGLYKIIR5OFW9MYNYQGX3.pcm /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/ModelIO-84UV6BR2GYM8P36C8YO9HI1H2.pcm /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/_Builtin_limits-9L2EQ5UP47FQU7WAZAH5LM16B.pcm /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/DeveloperToolsSupport-9TAAH1P6DMWIY8VZOMLXHBW0U.pcm /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/ObjectiveC-AWSRDT82HWTZ5Q6XW47SS3K87.pcm /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/OpenGLES-6CQIOK9URA2B66MTVPCZ1KJNU.pcm /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/SwiftShims-4JCGEB4CUC343O6WRNP6PV4MM.pcm /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/UserNotifications-EWKAS5LZV57AA0CRTSPSFFWM9.pcm /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/_Builtin_stdint-5FI7UQPTXXPFBLFAJZARY39SN.pcm /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/Security-3ME7ZJGEQ48AHJQCB3MK7VA9Y.pcm /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/MultipeerConnectivity-48XCHIX5MZ5WHC0WQTJAJMZ1B.pcm /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/_DarwinFoundation3-1GEEA5M5EAMCF8T8T33L36WVX.pcm /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/AVFoundation-8GNR1UAYQKWQF4JOQYYJH1J7T.pcm /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/AudioToolbox-153B0X8F2IYXMHDMN0WEOG4VQ.pcm /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/Darwin-E9VKUV7BQXSHDJ0H6NFPQFIJO.pcm /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/CoreTransferable-5D2WQ2H676Z0O763PP5SW1P67.pcm /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/DataDetection-7USI2JSMF3G2C9QTCRYLPMQCO.pcm /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/Foundation-9KKEUH0P22VW5D2Z1CDV0QRIH.pcm /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/CoreServices-BBPJ8BDBV7UDFV85MHWF5RHVV.pcm /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/MediaToolbox-A10XTQRICN5XMMV0OA5KUSKA1.pcm /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/CoreML-4V0FRKUXQHZPHELZP9K3D7RMD.pcm /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/simd-7IJA8KPJID4QQD9A5COVK41J8.pcm /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/CoreFoundation-1B9RX3K76V0VTH71X6SGGW2C3.pcm /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/_Builtin_intrinsics-3Q2AED1VU8YQJRRGR1N3JZETP.pcm /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/CoreMIDI-8YKN6S7CHHZAQ2RCHWXXKGBIT.pcm /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/UIKit-9NJMBD3DZ2G40JX5TPYSKID7R.pcm /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/AVRouting-4ELTIJHZ7H3Q04YMR0NEH45KN.pcm /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/_DarwinFoundation1-4Y7JKTSUBR3CVNX089HMCZW58.pcm /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/XPC-5KTBVO860GDO4VX1CZMK92MTD.pcm /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/RoomPlan-B48SMOEWXHB5YGPIPST27DMH7.pcm /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/CoreMotion-EAFVJTKVK7Z9P1RMF3DKVOLPG.pcm /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/GameController-CWQBVEU4CJQ2AW1Q6F5IIDL84.pcm /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/CoreAudioTypes-8HXZ05NARDBT14UJ1VL48WA0Q.pcm /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/Dispatch-1A3L4EZVMCZQHI308COC4CH5J.pcm /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/CoreVideo-F4P84MKMLW6KB7PZOMRXJZU4G.pcm /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/sys_types-2VM5J2OPJ00Y0S3E1BCBWQNQ1.pcm /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/ptrcheck-64MZMYCF2L55X8YY6ZVCG72OP.pcm /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/CoreImage-1TBJP2PTYVR7RFEMTKTBOD7DU.pcm /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/MetalPerformanceShaders-1NTLYQMQ74QKY1U50T9OY2ZXA.pcm /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/CloudKit-N62A6J2UEVDAWLE6N327CT0F.pcm /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules/AVFAudio-27MO5PL9784E1DK4DZ3FKCQT.pcm /Users/runner/work/Scanform/Scanform/build/Scanform.build/Release-iphoneos/Scanform.build/Objects-normal/arm64/Scanform-dependencies-1.json (in target 'Scanform' from project 'Scanform')
+
+CompileSwift normal arm64 (in target 'Scanform' from project 'Scanform')
+    cd /Users/runner/work/Scanform/Scanform
+    
+/Users/runner/work/Scanform/Scanform/Scanform/Scanning/LiDAR/MeshScanViewModel.swift:287:41: warning: reference to captured var 'self' in concurrently-executing code; this is an error in the Swift 6 language mode
+                Task { @MainActor [weak self] in
+                                        ^
+
+SwiftDriverJobDiscovery normal arm64 Compiling AppRouter.swift, RootView.swift, ScanformApp.swift, AppSettings.swift, CameraPermission.swift, DeviceCapabilities.swift, FileStorage.swift, Formatters.swift, Haptics.swift, MathExtensions.swift, Components.swift, ShareSheet.swift, Theme.swift, ByteBuffer.swift, ExportOptions.swift, ModelExporter.swift, ModelWriters.swift, ZipStoreWriter.swift, CommonViews.swift, EditorPanels.swift, EditorView.swift, EditorViewModel.swift, ExportSheet.swift, HomeView.swift, ProjectsView.swift, MeshScanView.swift, ObjectCaptureFlowView.swift, RoomScanView.swift, ScanHubView.swift, ScanSessionContainer.swift, SettingsView.swift, BoundingBox.swift, Measurement.swift, ScanMesh.swift, ScanMeshIO.swift, ScanMode.swift, ScanProject.swift, ImageUtils.swift, MeshAnalyzer.swift, MeshCleanup.swift, MeshEditor.swift, MeshProcessor.swift, MeshTexturer.swift, ModelImporter.swift, ProjectStore.swift, ThumbnailRenderer.swift, CoverageTracker.swift, KeyframeCollector.swift, MeshAnchorSnapshot.swift, MeshOverlayRenderer.swift, MeshScanViewModel.swift, ScanQualityAnalyzer.swift, TargetRegion.swift, ObjectCaptureViewModel.swift, RoomGeometryBuilder.swift, RoomScanViewModel.swift, ScanPreflight.swift, ModelSceneController.swift, SceneGeometryBuilder.swift, SceneOverlays.swift, GeneratedAssetSymbols.swift (in target 'Scanform' from project 'Scanform')
+
+SwiftDriver\ Compilation\ Requirements Scanform normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Scanform' from project 'Scanform')
+    cd /Users/runner/work/Scanform/Scanform
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Scanform -O -whole-module-optimization -enforce-exclusivity\=checked @/Users/runner/work/Scanform/Scanform/build/Scanform.build/Release-iphoneos/Scanform.build/Objects-normal/arm64/Scanform.SwiftFileList -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.2.sdk -target arm64-apple-ios17.0 -g -Xfrontend -serialize-debugging-options -swift-version 5 -I /Users/runner/work/Scanform/Scanform/build/Release-iphoneos -F /Users/runner/work/Scanform/Scanform/build/Release-iphoneos -emit-localized-strings -emit-localized-strings-path /Users/runner/work/Scanform/Scanform/build/Scanform.build/Release-iphoneos/Scanform.build/Objects-normal/arm64 -c -num-threads 4 -Xcc -ivfsstatcache -Xcc /var/folders/kv/x00mssp103lc4kl5y1j8gn_h0000gn/C/com.apple.DeveloperTools/26.3-17C529/Xcode/SDKStatCaches.noindex/iphoneos26.2-23C57-2dd23b4ebda140f7210d155ff1243552.sdkstatcache -output-file-map /Users/runner/work/Scanform/Scanform/build/Scanform.build/Release-iphoneos/Scanform.build/Objects-normal/arm64/Scanform-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/Scanform/Scanform/build/SwiftExplicitPrecompiledModules -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/Scanform/Scanform/build/Scanform.build/Release-iphoneos/Scanform.build/Objects-normal/arm64/Scanform.swiftmodule -validate-clang-modules-once -clang-build-session-file /var/folders/kv/x00mssp103lc4kl5y1j8gn_h0000gn/C/org.llvm.clang/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/Scanform/Scanform/build/Scanform.build/Release-iphoneos/Scanform.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/Scanform/Scanform/build/Scanform.build/Release-iphoneos/Scanform.build/Objects-normal/arm64/Scanform_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/Scanform/Scanform/build/Scanform.build/Release-iphoneos/Scanform.build/Scanform-generated-files.hmap -Xcc -I/Users/runner/work/Scanform/Scanform/build/Scanform.build/Release-iphoneos/Scanform.build/Scanform-own-target-headers.hmap -Xcc -I/Users/runner/work/Scanform/Scanform/build/Scanform.build/Release-iphoneos/Scanform.build/Scanform-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/Scanform/Scanform/build/Scanform.build/Release-iphoneos/Scanform.build/Scanform-project-headers.hmap -Xcc -I/Users/runner/work/Scanform/Scanform/build/Release-iphoneos/include -Xcc -I/Users/runner/work/Scanform/Scanform/build/Scanform.build/Release-iphoneos/Scanform.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/Scanform/Scanform/build/Scanform.build/Release-iphoneos/Scanform.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/Scanform/Scanform/build/Scanform.build/Release-iphoneos/Scanform.build/DerivedSources -emit-objc-header -emit-objc-header-path /Users/runner/work/Scanform/Scanform/build/Scanform.build/Release-iphoneos/Scanform.build/Objects-normal/arm64/Scanform-Swift.h -working-directory /Users/runner/work/Scanform/Scanform -no-emit-module-separately-wmo
+
+SwiftMergeGeneratedHeaders /Users/runner/work/Scanform/Scanform/build/Scanform.build/Release-iphoneos/Scanform.build/DerivedSources/Scanform-Swift.h /Users/runner/work/Scanform/Scanform/build/Scanform.build/Release-iphoneos/Scanform.build/Objects-normal/arm64/Scanform-Swift.h (in target 'Scanform' from project 'Scanform')
+    cd /Users/runner/work/Scanform/Scanform
+    builtin-swiftHeaderTool -arch arm64 /Users/runner/work/Scanform/Scanform/build/Scanform.build/Release-iphoneos/Scanform.build/Objects-normal/arm64/Scanform-Swift.h -o /Users/runner/work/Scanform/Scanform/build/Scanform.build/Release-iphoneos/Scanform.build/DerivedSources/Scanform-Swift.h
+
+Copy /Users/runner/work/Scanform/Scanform/build/Release-iphoneos/Scanform.swiftmodule/arm64-apple-ios.swiftmodule /Users/runner/work/Scanform/Scanform/build/Scanform.build/Release-iphoneos/Scanform.build/Objects-normal/arm64/Scanform.swiftmodule (in target 'Scanform' from project 'Scanform')
+    cd /Users/runner/work/Scanform/Scanform
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/Scanform/Scanform/build/Scanform.build/Release-iphoneos/Scanform.build/Objects-normal/arm64/Scanform.swiftmodule /Users/runner/work/Scanform/Scanform/build/Release-iphoneos/Scanform.swiftmodule/arm64-apple-ios.swiftmodule
+
+Copy /Users/runner/work/Scanform/Scanform/build/Release-iphoneos/Scanform.swiftmodule/arm64-apple-ios.swiftdoc /Users/runner/work/Scanform/Scanform/build/Scanform.build/Release-iphoneos/Scanform.build/Objects-normal/arm64/Scanform.swiftdoc (in target 'Scanform' from project 'Scanform')
+    cd /Users/runner/work/Scanform/Scanform
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/Scanform/Scanform/build/Scanform.build/Release-iphoneos/Scanform.build/Objects-normal/arm64/Scanform.swiftdoc /Users/runner/work/Scanform/Scanform/build/Release-iphoneos/Scanform.swiftmodule/arm64-apple-ios.swiftdoc
+
+Copy /Users/runner/work/Scanform/Scanform/build/Release-iphoneos/Scanform.swiftmodule/arm64-apple-ios.abi.json /Users/runner/work/Scanform/Scanform/build/Scanform.build/Release-iphoneos/Scanform.build/Objects-normal/arm64/Scanform.abi.json (in target 'Scanform' from project 'Scanform')
+    cd /Users/runner/work/Scanform/Scanform
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/Scanform/Scanform/build/Scanform.build/Release-iphoneos/Scanform.build/Objects-normal/arm64/Scanform.abi.json /Users/runner/work/Scanform/Scanform/build/Release-iphoneos/Scanform.swiftmodule/arm64-apple-ios.abi.json
+
+Copy /Users/runner/work/Scanform/Scanform/build/Release-iphoneos/Scanform.swiftmodule/Project/arm64-apple-ios.swiftsourceinfo /Users/runner/work/Scanform/Scanform/build/Scanform.build/Release-iphoneos/Scanform.build/Objects-normal/arm64/Scanform.swiftsourceinfo (in target 'Scanform' from project 'Scanform')
+    cd /Users/runner/work/Scanform/Scanform
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/Scanform/Scanform/build/Scanform.build/Release-iphoneos/Scanform.build/Objects-normal/arm64/Scanform.swiftsourceinfo /Users/runner/work/Scanform/Scanform/build/Release-iphoneos/Scanform.swiftmodule/Project/arm64-apple-ios.swiftsourceinfo
+
+Ld /Users/runner/work/Scanform/Scanform/build/Release-iphoneos/Scanform.app/Scanform normal (in target 'Scanform' from project 'Scanform')
+    cd /Users/runner/work/Scanform/Scanform
+    /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios17.0 -isysroot /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.2.sdk -Os -L/Users/runner/work/Scanform/Scanform/build/EagerLinkingTBDs/Release-iphoneos -L/Users/runner/work/Scanform/Scanform/build/Release-iphoneos -F/Users/runner/work/Scanform/Scanform/build/EagerLinkingTBDs/Release-iphoneos -F/Users/runner/work/Scanform/Scanform/build/Release-iphoneos -filelist /Users/runner/work/Scanform/Scanform/build/Scanform.build/Release-iphoneos/Scanform.build/Objects-normal/arm64/Scanform.LinkFileList -Xlinker -rpath -Xlinker /usr/lib/swift -Xlinker -rpath -Xlinker @executable_path/Frameworks -dead_strip -Xlinker -object_path_lto -Xlinker /Users/runner/work/Scanform/Scanform/build/Scanform.build/Release-iphoneos/Scanform.build/Objects-normal/arm64/Scanform_lto.o -Xlinker -dependency_info -Xlinker /Users/runner/work/Scanform/Scanform/build/Scanform.build/Release-iphoneos/Scanform.build/Objects-normal/arm64/Scanform_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/runner/work/Scanform/Scanform/build/Scanform.build/Release-iphoneos/Scanform.build/Objects-normal/arm64/Scanform.swiftmodule @/Users/runner/work/Scanform/Scanform/build/Scanform.build/Release-iphoneos/Scanform.build/Objects-normal/arm64/Scanform-linker-args.resp -o /Users/runner/work/Scanform/Scanform/build/Release-iphoneos/Scanform.app/Scanform
+
+LinkAssetCatalog /Users/runner/work/Scanform/Scanform/Scanform/Assets.xcassets (in target 'Scanform' from project 'Scanform')
+    cd /Users/runner/work/Scanform/Scanform
+    builtin-linkAssetCatalog --thinned /Users/runner/work/Scanform/Scanform/build/Scanform.build/Release-iphoneos/Scanform.build/assetcatalog_output/thinned --thinned-dependencies /Users/runner/work/Scanform/Scanform/build/Scanform.build/Release-iphoneos/Scanform.build/assetcatalog_dependencies_thinned --thinned-info-plist-content /Users/runner/work/Scanform/Scanform/build/Scanform.build/Release-iphoneos/Scanform.build/assetcatalog_generated_info.plist_thinned --unthinned /Users/runner/work/Scanform/Scanform/build/Scanform.build/Release-iphoneos/Scanform.build/assetcatalog_output/unthinned --unthinned-dependencies /Users/runner/work/Scanform/Scanform/build/Scanform.build/Release-iphoneos/Scanform.build/assetcatalog_dependencies_unthinned --unthinned-info-plist-content /Users/runner/work/Scanform/Scanform/build/Scanform.build/Release-iphoneos/Scanform.build/assetcatalog_generated_info.plist_unthinned --output /Users/runner/work/Scanform/Scanform/build/Release-iphoneos/Scanform.app --plist-output /Users/runner/work/Scanform/Scanform/build/Scanform.build/Release-iphoneos/Scanform.build/assetcatalog_generated_info.plist
+note: Emplaced /Users/runner/work/Scanform/Scanform/build/Release-iphoneos/Scanform.app/Assets.car (in target 'Scanform' from project 'Scanform')
+note: Emplaced /Users/runner/work/Scanform/Scanform/build/Release-iphoneos/Scanform.app/AppIcon76x76@2x~ipad.png (in target 'Scanform' from project 'Scanform')
+note: Emplaced /Users/runner/work/Scanform/Scanform/build/Release-iphoneos/Scanform.app/AppIcon60x60@2x.png (in target 'Scanform' from project 'Scanform')
+
+ProcessInfoPlistFile /Users/runner/work/Scanform/Scanform/build/Release-iphoneos/Scanform.app/Info.plist /Users/runner/work/Scanform/Scanform/build/Scanform.build/Release-iphoneos/Scanform.build/empty-Scanform.plist (in target 'Scanform' from project 'Scanform')
+    cd /Users/runner/work/Scanform/Scanform
+    builtin-infoPlistUtility /Users/runner/work/Scanform/Scanform/build/Scanform.build/Release-iphoneos/Scanform.build/empty-Scanform.plist -producttype com.apple.product-type.application -genpkginfo /Users/runner/work/Scanform/Scanform/build/Release-iphoneos/Scanform.app/PkgInfo -expandbuildsettings -format binary -platform iphoneos -additionalcontentfile /Users/runner/work/Scanform/Scanform/build/Scanform.build/Release-iphoneos/Scanform.build/assetcatalog_generated_info.plist -requiredArchitecture arm64 -o /Users/runner/work/Scanform/Scanform/build/Release-iphoneos/Scanform.app/Info.plist
+
+ExtractAppIntentsMetadata (in target 'Scanform' from project 'Scanform')
+    cd /Users/runner/work/Scanform/Scanform
+    /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --module-name Scanform --sdk-root /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.2.sdk --xcode-version 17C529 --platform-family iOS --deployment-target 17.0 --bundle-identifier com.alanlukacz.scanform --output /Users/runner/work/Scanform/Scanform/build/Release-iphoneos/Scanform.app --target-triple arm64-apple-ios17.0 --binary-file /Users/runner/work/Scanform/Scanform/build/Release-iphoneos/Scanform.app/Scanform --dependency-file /Users/runner/work/Scanform/Scanform/build/Scanform.build/Release-iphoneos/Scanform.build/Objects-normal/arm64/Scanform_dependency_info.dat --stringsdata-file /Users/runner/work/Scanform/Scanform/build/Scanform.build/Release-iphoneos/Scanform.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/work/Scanform/Scanform/build/Scanform.build/Release-iphoneos/Scanform.build/Objects-normal/arm64/Scanform.SwiftFileList --metadata-file-list /Users/runner/work/Scanform/Scanform/build/Scanform.build/Release-iphoneos/Scanform.build/Scanform.DependencyMetadataFileList --static-metadata-file-list /Users/runner/work/Scanform/Scanform/build/Scanform.build/Release-iphoneos/Scanform.build/Scanform.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/work/Scanform/Scanform/build/Scanform.build/Release-iphoneos/Scanform.build/Objects-normal/arm64/Scanform.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2026-12-16 08:46:59.450 appintentsmetadataprocessor[8808:27853] Starting appintentsmetadataprocessor export
+2026-12-16 08:46:59.465 appintentsmetadataprocessor[8808:27853] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+
+CopySwiftLibs /Users/runner/work/Scanform/Scanform/build/Release-iphoneos/Scanform.app (in target 'Scanform' from project 'Scanform')
+    cd /Users/runner/work/Scanform/Scanform
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /Users/runner/work/Scanform/Scanform/build/Release-iphoneos/Scanform.app/Scanform --scan-folder /Users/runner/work/Scanform/Scanform/build/Release-iphoneos/Scanform.app/Frameworks --scan-folder /Users/runner/work/Scanform/Scanform/build/Release-iphoneos/Scanform.app/PlugIns --scan-folder /Users/runner/work/Scanform/Scanform/build/Release-iphoneos/Scanform.app/SystemExtensions --scan-folder /Users/runner/work/Scanform/Scanform/build/Release-iphoneos/Scanform.app/Extensions --platform iphoneos --toolchain /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/work/Scanform/Scanform/build/Release-iphoneos/Scanform.app/Frameworks --strip-bitcode --strip-bitcode-tool /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/work/Scanform/Scanform/build/Scanform.build/Release-iphoneos/Scanform.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os --back-deploy-swift-span
+Ignoring --strip-bitcode because --sign was not passed
+
+GenerateDSYMFile /Users/runner/work/Scanform/Scanform/build/Release-iphoneos/Scanform.app.dSYM /Users/runner/work/Scanform/Scanform/build/Release-iphoneos/Scanform.app/Scanform (in target 'Scanform' from project 'Scanform')
+    cd /Users/runner/work/Scanform/Scanform
+    /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/dsymutil /Users/runner/work/Scanform/Scanform/build/Release-iphoneos/Scanform.app/Scanform -o /Users/runner/work/Scanform/Scanform/build/Release-iphoneos/Scanform.app.dSYM
+
+AppIntentsSSUTraining (in target 'Scanform' from project 'Scanform')
+    cd /Users/runner/work/Scanform/Scanform
+    /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /Users/runner/work/Scanform/Scanform/build/Release-iphoneos/Scanform.app/Info.plist --temp-dir-path /Users/runner/work/Scanform/Scanform/build/Scanform.build/Release-iphoneos/Scanform.build/ssu --bundle-id com.alanlukacz.scanform --product-path /Users/runner/work/Scanform/Scanform/build/Release-iphoneos/Scanform.app --extracted-metadata-path /Users/runner/work/Scanform/Scanform/build/Release-iphoneos/Scanform.app/Metadata.appintents --metadata-file-list /Users/runner/work/Scanform/Scanform/build/Scanform.build/Release-iphoneos/Scanform.build/Scanform.DependencyMetadataFileList --archive-ssu-assets
+2026-12-16 08:46:59.584 appintentsnltrainingprocessor[8817:27891] Parsing options for appintentsnltrainingprocessor
+2026-12-16 08:46:59.589 appintentsnltrainingprocessor[8817:27891] No AppShortcuts found - Skipping.
+
+RegisterExecutionPolicyException /Users/runner/work/Scanform/Scanform/build/Release-iphoneos/Scanform.app (in target 'Scanform' from project 'Scanform')
+    cd /Users/runner/work/Scanform/Scanform
+    builtin-RegisterExecutionPolicyException /Users/runner/work/Scanform/Scanform/build/Release-iphoneos/Scanform.app
+
+Validate /Users/runner/work/Scanform/Scanform/build/Release-iphoneos/Scanform.app (in target 'Scanform' from project 'Scanform')
+    cd /Users/runner/work/Scanform/Scanform
+    builtin-validationUtility /Users/runner/work/Scanform/Scanform/build/Release-iphoneos/Scanform.app -validate-for-store -shallow-bundle -infoplist-subpath Info.plist
+
+Touch /Users/runner/work/Scanform/Scanform/build/Release-iphoneos/Scanform.app (in target 'Scanform' from project 'Scanform')
+    cd /Users/runner/work/Scanform/Scanform
+    /usr/bin/touch -c /Users/runner/work/Scanform/Scanform/build/Release-iphoneos/Scanform.app
+
+** BUILD SUCCEEDED **
+
