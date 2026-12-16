@@ -47,6 +47,19 @@ jobs:
           cp -R build/Release-iphoneos/Scanform.app Payload/
           zip -qry Scanform.ipa Payload
 
+      - name: Opublikuj .ipa w Releases (stały link do pobrania)
+        if: github.ref == 'refs/heads/main'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ipa
+          name: Scanform – najnowsza wersja
+          body: |
+            Plik do instalacji przez SideStore: Scanform.ipa
+            Kompilacja z commita ${{ github.sha }}
+          files: Scanform.ipa
+          make_latest: true
+          overwrite_files: true
+
       - name: Udostępnij .ipa
         uses: actions/upload-artifact@v4
         with:
