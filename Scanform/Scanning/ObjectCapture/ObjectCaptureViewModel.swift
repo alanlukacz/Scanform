@@ -178,9 +178,18 @@ final class ObjectCaptureViewModel: ObservableObject {
 
     // MARK: - Reconstruction
 
+    /// The photos are kept after a failure so the reconstruction can be repeated.
+    @Published private(set) var canRetry = false
+
+    func retryReconstruction() {
+        guard canRetry else { return }
+        startReconstruction()
+    }
+
     private func startReconstruction() {
         guard phase != .reconstructing else { return }
         phase = .reconstructing
+        canRetry = false
         reconstructionProgress = 0
         reconstructionStatus = "Przygotowanie zdjęć…"
         pollTimer?.invalidate()
@@ -194,6 +203,9 @@ final class ObjectCaptureViewModel: ObservableObject {
             do {
                 var configuration = PhotogrammetrySession.Configuration()
                 configuration.checkpointDirectory = checkpoint
+                // Metal and plastic parts have few details: use the more sensitive matcher.
+                configuration.featureSensitivity = .high
+                configuration.sampleOrdering = .sequential
                 let photogrammetry = try PhotogrammetrySession(input: images, configuration: configuration)
                 self?.photogrammetrySession = photogrammetry
                 try photogrammetry.process(requests: [.modelFile(url: output)])
@@ -217,9 +229,11 @@ final class ObjectCaptureViewModel: ObservableObject {
                 }
                 await self?.saveModel(at: output)
             } catch is CancellationError {
-                self?.phase = .failed("Rekonstrukcja anulowana. Zdjęcia nie zostały zapisane.")
+                self?.phase = .failed("Rekonstrukcja anulowana.")
+                self?.canRetry = true
             } catch {
-                self?.phase = .failed("Rekonstrukcja nie powiodła się: \(error.localizedDescription)")
+                self?.phase = .failed("Rekonstrukcja nie powiodła się: \(error.localizedDescription)\n\nGładkie i błyszczące części lepiej skanuje metoda „Siatka LiDAR”.")
+                self?.canRetry = true
             }
         }
     }

@@ -20,6 +20,13 @@ jobs:
         with:
           xcode-version: latest-stable
 
+      - name: Test silnika LiDAR (skan syntetyczny)
+        run: |
+          S=Scanform
+          swiftc -O -o /tmp/fusion-test Tests/main.swift $S/Scanning/Fusion/FusionVolume.swift $S/Processing/MeshHoleFiller.swift $S/Models/ScanMesh.swift $S/Models/BoundingBox.swift $S/Core/MathExtensions.swift 2>&1 | tee build.log
+          /tmp/fusion-test 2>&1 | tee -a build.log | tee test.log
+          ! grep -E "^FAIL|error:" build.log
+
       - name: Kompilacja (bez podpisu)
         run: |
           set -o pipefail
@@ -33,7 +40,7 @@ jobs:
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGN_IDENTITY="" \
-            build 2>&1 | tee build.log
+            build 2>&1 | tee -a build.log
 
       - name: Lista błędów (do wklejenia w czacie)
         if: failure()
@@ -70,7 +77,7 @@ jobs:
         if: always()
         run: |
           mkdir -p /tmp/ci && cp build.log /tmp/ci/build.log || true
-          grep -E "error:" build.log | sort -u > /tmp/ci/errors.txt || true
+          grep -E "error:|^FAIL|^PASS|^refine" build.log | sort -u > /tmp/ci/errors.txt || true
           cd /tmp/ci && git init -q && git checkout -q -b ci-logs
           git -c user.name=ci -c user.email=ci@users.noreply.github.com add -A
           git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "log ${{ github.sha }}"

@@ -17,7 +17,7 @@ enum ScanMode: String, Codable, CaseIterable, Identifiable, Sendable {
 
     var subtitle: String {
         switch self {
-        case .object: return "Przedmioty, meble, części samochodowe"
+        case .object: return "Części samochodowe, przedmioty, meble"
         case .room: return "Ściany, drzwi, okna i wyposażenie"
         case .space: return "Duże przestrzenie i obszary"
         case .custom: return "Swobodne skanowanie z własnymi ustawieniami"
@@ -67,7 +67,7 @@ enum ScanMode: String, Codable, CaseIterable, Identifiable, Sendable {
         switch (self, method) {
         case (_, .objectCapture):
             return [
-                "Postaw obiekt na matowej powierzchni z wolną przestrzenią dookoła.",
+                "Połóż część na matowym podłożu z wyraźnym wzorem (np. gazeta). Błyszczący metal zmatów kredą w sprayu lub suchym szamponem.",
                 "Wyceluj w obiekt i dostosuj ramkę wykrywania.",
                 "Obejdź obiekt powoli dookoła – zdjęcia robią się automatycznie.",
                 "Po pełnym okrążeniu zrób kolejne z innej wysokości lub odwróć obiekt."
@@ -81,10 +81,10 @@ enum ScanMode: String, Codable, CaseIterable, Identifiable, Sendable {
             ]
         case (.object, _):
             return [
-                "Dotknij obiektu na ekranie, aby umieścić ramkę skanowania.",
-                "Dopasuj rozmiar ramki tak, by obejmowała cały obiekt.",
-                "Obejdź obiekt dookoła w odległości 30–100 cm, potem zeskanuj go od góry.",
-                "Wskaźnik pokrycia pokazuje, z których stron brakuje ujęć."
+                "Wyceluj w część i dotknij jej – ramka dopasuje się sama.",
+                "Sprawdź, czy ramka obejmuje całą część, i w razie potrzeby popraw suwakami.",
+                "Obejdź część powoli z odległości 25–50 cm: raz nisko, raz z góry. Nie ruszaj jej w trakcie.",
+                "Niebieska powłoka rośnie na zeskanowanych miejscach – zakończ, gdy pokryje całość."
             ]
         case (.room, _):
             return [
@@ -126,9 +126,9 @@ enum CaptureMethod: String, Codable, CaseIterable, Identifiable, Sendable {
 
     var details: String {
         switch self {
-        case .lidarMesh: return "Siatka 3D w czasie rzeczywistym z teksturą z kamery. Szybko, dobre dla większych obiektów."
+        case .lidarMesh: return "Składa setki pomiarów LiDAR w jeden model. Działa też na gładkich, jednolitych częściach. Prawdziwe wymiary, od razu."
         case .roomPlan: return "Parametryczny model pomieszczenia: ściany, drzwi, okna, meble z wymiarami."
-        case .objectCapture: return "Fotogrametria Apple wspierana LiDAR-em. Najwyższa szczegółowość małych obiektów, przetwarzanie kilka minut."
+        case .objectCapture: return "Model ze zdjęć – najwięcej detali i najlepsza tekstura małych części. Przetwarzanie kilka minut."
         }
     }
 
@@ -159,6 +159,9 @@ struct MeshScanOptions: Hashable, Sendable {
     var liveStyle: LiveMeshStyle
     var recommendedDistance: ClosedRange<Float>
     var lowPowerMode: Bool
+    /// Grid size (m) and memory limit of the depth fusion used for object scans.
+    var fusionVoxel: Float = 0.003
+    var fusionMaxVoxels: Int = 8_000_000
 
     @MainActor
     static func make(mode: ScanMode, settings: AppSettings, device: DeviceCapabilities) -> MeshScanOptions {
@@ -204,8 +207,12 @@ struct MeshScanOptions: Hashable, Sendable {
             lowPowerMode: lowPower
         )
 
+        options.fusionVoxel = quality == .performance ? 0.004 : (quality == .balanced ? 0.003 : 0.002)
+        options.fusionMaxVoxels = tier == .standard ? 6_000_000 : (tier == .high ? 9_000_000 : 14_000_000)
+
         switch mode {
         case .object:
+            if quality != .performance { options.keyframeLongSide = 1920 }
             options.useTargetRegion = true
             options.removeGround = true
             options.weldTolerance = 0.002

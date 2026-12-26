@@ -80,6 +80,7 @@ struct SelectToolPanel: View {
                     Button("Odwróć zaznaczenie") { model.invertSelection() }
                     Button("Wyczyść zaznaczenie") { model.clearSelection() }
                     Divider()
+                    Button("Zamknij otwory (druk 3D)") { model.fillHoles() }
                     Button("Usuń luźne fragmenty (szum)") { model.removeFloatingFragments() }
                 } label: {
                     Image(systemName: "ellipsis")

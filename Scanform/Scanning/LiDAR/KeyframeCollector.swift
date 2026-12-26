@@ -65,7 +65,7 @@ final class KeyframeCollector {
     }
 
     /// Called on the main thread for every AR frame while scanning.
-    func consider(frame: ARFrame, angularSpeed: Float, linearSpeed: Float) {
+    func consider(frame: ARFrame, correction: simd_float4x4 = matrix_identity_float4x4, angularSpeed: Float, linearSpeed: Float) {
         guard maxFrames > 0, !isInFlight else { return }
         let timestamp = frame.timestamp
         guard timestamp - lastTime > 0.25, angularSpeed < 0.9, linearSpeed < 0.45 else { return }
@@ -97,7 +97,7 @@ final class KeyframeCollector {
             scaled[2][1] *= encoded.scaleY
             let keyframe = Keyframe(
                 index: index,
-                cameraTransform: transform,
+                cameraTransform: correction * transform,
                 intrinsics: scaled,
                 width: encoded.width,
                 height: encoded.height,

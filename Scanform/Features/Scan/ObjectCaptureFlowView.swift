@@ -141,6 +141,11 @@ struct ObjectCaptureFlowView: View {
                 .foregroundStyle(Theme.warning)
             Text(message)
                 .multilineTextAlignment(.center)
+            if model.canRetry {
+                Button("Spróbuj ponownie") { model.retryReconstruction() }
+                    .buttonStyle(PrimaryButtonStyle(height: 48))
+                    .frame(width: 200)
+            }
             Button("Zamknij") { close() }
                 .buttonStyle(SecondaryButtonStyle())
                 .frame(width: 200)

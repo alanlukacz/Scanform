@@ -42,6 +42,8 @@ enum ProcessingStage: Int, Sendable, CaseIterable {
 struct ProcessingInput: Sendable {
     var snapshots: [MeshAnchorSnapshot]
     var keyframes: [Keyframe]
+    /// High-resolution surface from depth fusion (object scans).
+    var fusedMesh: ScanMesh? = nil
     var region: TargetRegion?
     var options: MeshScanOptions
 }
@@ -96,19 +98,20 @@ enum MeshProcessor {
         let options = input.options
 
         reporter.report(.merging, 0)
-        var mesh = try merge(input.snapshots)
+        let fused = input.fusedMesh.flatMap { $0.triangleCount >= 300 ? $0 : nil }
+        var mesh = try fused ?? merge(input.snapshots)
         reporter.report(.merging, 1)
         try Task.checkCancellation()
 
         if let region = input.region, options.useTargetRegion {
             reporter.report(.cropping, 0)
-            mesh = crop(mesh, to: region, removeGround: options.removeGround)
+            mesh = crop(mesh, to: region, removeGround: options.removeGround, precise: fused != nil)
             reporter.report(.cropping, 1)
         }
         guard mesh.triangleCount >= 20 else { throw MeshProcessingError.insufficientGeometry }
 
         reporter.report(.welding, 0)
-        mesh = try MeshWelding.weld(mesh, tolerance: options.weldTolerance)
+        if fused == nil { mesh = try MeshWelding.weld(mesh, tolerance: options.weldTolerance) }
         reporter.report(.welding, 1)
 
         reporter.report(.cleaning, 0)
@@ -124,6 +127,7 @@ enum MeshProcessor {
         }
 
         MeshCleanup.orientConsistently(&mesh)
+        if fused != nil { _ = MeshHoleFiller.fill(&mesh, maxPerimeter: 0.12) }
 
         if options.smoothingIterations > 0 {
             reporter.report(.smoothing, 0)
@@ -194,8 +198,8 @@ enum MeshProcessor {
     }
 
     /// Keeps triangles whose centroid lies inside the target region; optionally drops the support surface.
-    static func crop(_ mesh: ScanMesh, to region: TargetRegion, removeGround: Bool) -> ScanMesh {
-        let clearance: Float = removeGround ? 0.012 : -0.03
+    static func crop(_ mesh: ScanMesh, to region: TargetRegion, removeGround: Bool, precise: Bool = false) -> ScanMesh {
+        let clearance: Float = removeGround ? (precise ? 0.005 : 0.012) : -0.03
         var keep = [Bool](repeating: false, count: mesh.triangleCount)
         for t in 0..<mesh.triangleCount {
             let (a, b, c) = mesh.corners(t)
@@ -205,7 +209,7 @@ enum MeshProcessor {
                 // Flat, upward facing triangles hugging the support plane are part of the ground.
                 let normal = simd_cross(b - a, c - a).safeNormalized()
                 let maxHeight = max(a.y, max(b.y, c.y)) - region.groundHeight
-                if abs(normal.y) > 0.92 && maxHeight < 0.02 { continue }
+                if abs(normal.y) > 0.92 && maxHeight < (precise ? 0.008 : 0.02) { continue }
             }
             keep[t] = true
         }

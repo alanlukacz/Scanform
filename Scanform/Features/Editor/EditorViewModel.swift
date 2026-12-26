@@ -189,6 +189,18 @@ final class EditorViewModel: ObservableObject {
         Haptics.impact()
     }
 
+    func fillHoles() {
+        guard var filled = mesh else { return }
+        let count = MeshHoleFiller.fill(&filled)
+        guard count > 0 else {
+            message = "Model nie ma otworów do zamknięcia."
+            return
+        }
+        applyEdit(filled)
+        message = "Zamknięte otwory: \(count). Model jest gotowy do druku 3D."
+        Haptics.success()
+    }
+
     func removeFloatingFragments() {
         guard let mesh else { return }
         let cleaned = MeshEditor.removeFloatingFragments(mesh)

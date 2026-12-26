@@ -27,9 +27,6 @@ struct MeshScanView: View {
         ZStack {
             ARViewContainer(arView: model.arView)
                 .ignoresSafeArea()
-                .gesture(SpatialTapGesture().onEnded { value in
-                    model.handleTap(at: value.location)
-                })
 
             if model.phase == .scanning || model.phase == .placingTarget {
                 Reticle(active: model.phase == .scanning)
@@ -140,6 +137,8 @@ struct MeshScanView: View {
 
     private var statsPanel: some View {
         VStack(alignment: .trailing, spacing: 6) {
+            StatLine(title: "LiDAR", value: model.depthActive ? "działa" : "brak danych")
+            if model.usesFusion { StatLine(title: "Pomiary LiDAR", value: "\(model.fusedFrames)") }
             StatLine(title: "Trójkąty", value: Fmt.count(model.triangleCount))
             StatLine(title: "Wierzchołki", value: Fmt.count(model.vertexCount))
             StatLine(title: "Powierzchnia", value: Fmt.area(model.scannedArea, .meters))
@@ -221,13 +220,12 @@ struct MeshScanView: View {
             Button {
                 model.confirmTarget()
             } label: {
-                Text("Potwierdź")
+                Text(model.region == nil ? "Ustaw ramkę" : "Potwierdź")
                     .font(.system(size: 16, weight: .semibold))
                     .foregroundStyle(.white)
                     .frame(width: 120, height: 56)
-                    .background(Capsule().fill(model.region == nil ? AnyShapeStyle(Color.gray.opacity(0.4)) : AnyShapeStyle(Theme.accentGradient)))
+                    .background(Capsule().fill(Theme.accentGradient))
             }
-            .disabled(model.region == nil)
         } else {
             RecordButton(state: recordState) {
                 model.toggleRecording()
