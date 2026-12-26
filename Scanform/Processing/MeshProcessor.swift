@@ -105,7 +105,9 @@ enum MeshProcessor {
 
         if let region = input.region, options.useTargetRegion {
             reporter.report(.cropping, 0)
-            mesh = crop(mesh, to: region, removeGround: options.removeGround, precise: fused != nil)
+            mesh = fused != nil
+                ? ObjectIsolation.isolate(mesh, region: region, removeGround: options.removeGround)
+                : crop(mesh, to: region, removeGround: options.removeGround)
             reporter.report(.cropping, 1)
         }
         guard mesh.triangleCount >= 20 else { throw MeshProcessingError.insufficientGeometry }
@@ -198,8 +200,8 @@ enum MeshProcessor {
     }
 
     /// Keeps triangles whose centroid lies inside the target region; optionally drops the support surface.
-    static func crop(_ mesh: ScanMesh, to region: TargetRegion, removeGround: Bool, precise: Bool = false) -> ScanMesh {
-        let clearance: Float = removeGround ? (precise ? 0.005 : 0.012) : -0.03
+    static func crop(_ mesh: ScanMesh, to region: TargetRegion, removeGround: Bool) -> ScanMesh {
+        let clearance: Float = removeGround ? 0.012 : -0.03
         var keep = [Bool](repeating: false, count: mesh.triangleCount)
         for t in 0..<mesh.triangleCount {
             let (a, b, c) = mesh.corners(t)
@@ -209,7 +211,7 @@ enum MeshProcessor {
                 // Flat, upward facing triangles hugging the support plane are part of the ground.
                 let normal = simd_cross(b - a, c - a).safeNormalized()
                 let maxHeight = max(a.y, max(b.y, c.y)) - region.groundHeight
-                if abs(normal.y) > 0.92 && maxHeight < (precise ? 0.008 : 0.02) { continue }
+                if abs(normal.y) > 0.92 && maxHeight < 0.02 { continue }
             }
             keep[t] = true
         }

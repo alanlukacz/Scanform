@@ -2,6 +2,7 @@
 import Foundation
 import RealityKit
 import SwiftUI
+import UIKit
 
 /// Apple Object Capture flow (iOS 17+, LiDAR devices): guided image capture with
 /// `ObjectCaptureSession`, then on-device reconstruction with `PhotogrammetrySession`.
@@ -36,9 +37,13 @@ final class ObjectCaptureViewModel: ObservableObject {
     private var startDate = Date()
     private var captureDuration: TimeInterval = 0
 
-    init() {
+    private let isImport: Bool
+    private var attempt = 0
+
+    init(importDirectory: URL? = nil) {
+        isImport = importDirectory != nil
         workDirectory = FileStorage.tempRoot.appendingPathComponent("capture-\(UUID().uuidString)", isDirectory: true)
-        imagesDirectory = workDirectory.appendingPathComponent("Images", isDirectory: true)
+        imagesDirectory = importDirectory ?? workDirectory.appendingPathComponent("Images", isDirectory: true)
         checkpointDirectory = workDirectory.appendingPathComponent("Checkpoint", isDirectory: true)
         modelURL = workDirectory.appendingPathComponent("model.usdz")
     }
@@ -54,6 +59,11 @@ final class ObjectCaptureViewModel: ObservableObject {
             try FileManager.default.createDirectory(at: checkpointDirectory, withIntermediateDirectories: true)
         } catch {
             phase = .failed("Nie można utworzyć katalogu roboczego: \(error.localizedDescription)")
+            return
+        }
+        if isImport {
+            UIApplication.shared.isIdleTimerDisabled = true
+            startReconstruction()
             return
         }
         let newSession = ObjectCaptureSession()
@@ -199,13 +209,17 @@ final class ObjectCaptureViewModel: ObservableObject {
         let images = imagesDirectory
         let checkpoint = checkpointDirectory
         let output = modelURL
+        let sensitive = attempt % 2 == 0
+        let ordered = !isImport && attempt < 2
+        attempt += 1
         reconstructionTask = Task { [weak self] in
             do {
                 var configuration = PhotogrammetrySession.Configuration()
                 configuration.checkpointDirectory = checkpoint
                 // Metal and plastic parts have few details: use the more sensitive matcher.
-                configuration.featureSensitivity = .high
-                configuration.sampleOrdering = .sequential
+                // A retry uses the other setting, which often helps when matching failed.
+                configuration.featureSensitivity = sensitive ? .high : .normal
+                configuration.sampleOrdering = ordered ? .sequential : .unordered
                 let photogrammetry = try PhotogrammetrySession(input: images, configuration: configuration)
                 self?.photogrammetrySession = photogrammetry
                 try photogrammetry.process(requests: [.modelFile(url: output)])

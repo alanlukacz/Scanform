@@ -1,6 +1,29 @@
 import Foundation
 import simd
 
+/// Geometry statistics computed after processing or editing.
+struct MeshAnalysisReport: Codable, Hashable, Sendable {
+    var vertexCount: Int
+    var triangleCount: Int
+    var bounds: BoundingBox
+    var surfaceArea: Float
+    /// Enclosed volume relative to the lowest point (see `ScanMesh.enclosedVolume`).
+    var volume: Float
+    var isWatertight: Bool
+    var boundaryEdgeCount: Int
+    /// Number of open boundary loops (holes / missing fragments). The biggest loop is usually
+    /// the natural border of the scan (e.g. the removed ground), so it is reported separately.
+    var boundaryLoopCount: Int
+    var largestLoopPerimeter: Float
+    var holeCount: Int
+    /// Minimal-area footprint rectangle on the ground plane (true width/length regardless of rotation).
+    var footprintWidth: Float
+    var footprintLength: Float
+    var footprintAngle: Float
+
+    var size: SIMD3<Float> { bounds.size }
+}
+
 enum MeshTopology {
     /// Number of triangles using each undirected edge.
     static func edgeUse(_ mesh: ScanMesh) -> [UInt64: UInt8] {

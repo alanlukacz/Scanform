@@ -136,6 +136,8 @@ struct CropToolPanel: View {
 
 struct MeasureToolPanel: View {
     @ObservedObject var model: EditorViewModel
+    @State private var calibrating: SavedMeasurement? = nil
+    @State private var trueLength = ""
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
@@ -173,6 +175,17 @@ struct MeasureToolPanel: View {
                                 Spacer()
                                 Text(measurement.formatted(model.unit))
                                     .font(.monoBody)
+                                if measurement.kind != .area {
+                                    Button {
+                                        trueLength = Fmt.number(Double(measurement.value) * 1000, 1)
+                                        calibrating = measurement
+                                    } label: {
+                                        Image(systemName: "scope")
+                                            .foregroundStyle(Theme.accent)
+                                    }
+                                    .buttonStyle(.plain)
+                                    .accessibilityLabel("Kalibruj wymiar")
+                                }
                                 Button {
                                     model.deleteMeasurement(measurement.id)
                                 } label: {
@@ -190,6 +203,18 @@ struct MeasureToolPanel: View {
         }
         .padding(12)
         .glass(radius: 22)
+        .alert("Kalibracja wymiaru", isPresented: Binding(get: { calibrating != nil }, set: { if !$0 { calibrating = nil } })) {
+            TextField("Wymiar w mm", text: $trueLength)
+                .keyboardType(.decimalPad)
+            Button("Anuluj", role: .cancel) { calibrating = nil }
+            Button("Przeskaluj") {
+                let cleaned = trueLength.filter { $0.isNumber || $0 == "," || $0 == "." }.replacingOccurrences(of: ",", with: ".")
+                if let item = calibrating { model.calibrate(item.id, trueLength: (Float(cleaned) ?? 0) / 1000) }
+                calibrating = nil
+            }
+        } message: {
+            Text("Zmierz ten sam odcinek na prawdziwej części suwmiarką i wpisz wynik w milimetrach. Cały model zostanie dopasowany.")
+        }
     }
 }
 

@@ -67,7 +67,7 @@ final class EditorViewModel: ObservableObject {
 
     private var texture: UIImage?
     private var selection: [Bool] = []
-    private var undoStack: [ScanMesh] = []
+    private var undoStack: [(mesh: ScanMesh, measurements: [SavedMeasurement])] = []
     private weak var store: ProjectStore?
     private let maxUndo = 6
 
@@ -248,7 +248,7 @@ final class EditorViewModel: ObservableObject {
 
     private func applyEdit(_ newMesh: ScanMesh) {
         guard let current = mesh else { return }
-        undoStack.append(current)
+        undoStack.append((current, measurements))
         if undoStack.count > maxUndo { undoStack.removeFirst() }
         canUndo = true
         setMesh(newMesh)
@@ -258,7 +258,9 @@ final class EditorViewModel: ObservableObject {
     func undo() {
         guard let previous = undoStack.popLast() else { return }
         canUndo = !undoStack.isEmpty
-        setMesh(previous)
+        measurements = previous.measurements
+        setMesh(previous.mesh)
+        refreshMeasurements()
         hasUnsavedChanges = true
         Haptics.tap()
     }
@@ -329,7 +331,35 @@ final class EditorViewModel: ObservableObject {
         persistMeasurements()
     }
 
+    /// Scales the whole model so that a measurement matches a dimension taken with a caliper.
+    func calibrate(_ id: UUID, trueLength: Float) {
+        guard var scaled = mesh, let measurement = measurements.first(where: { $0.id == id }),
+              measurement.kind != .area, measurement.value > 0.001, trueLength > 0.0005 else {
+            message = "Podaj poprawny wymiar w milimetrach."
+            return
+        }
+        let factor = trueLength / measurement.value
+        guard factor > 0.5, factor < 2 else {
+            message = "Wymiar różni się od pomiaru ponad dwukrotnie – sprawdź punkty pomiaru."
+            return
+        }
+        scaled.positions = scaled.positions.map { $0 * factor }
+        let rescaled = measurements.map { item -> SavedMeasurement in
+            var copy = item
+            copy.points = item.points.map { $0 * factor }
+            return copy
+        }
+        applyEdit(scaled)
+        measurements = rescaled
+        refreshMeasurements()
+        controller.apply(preset: .fit)
+        message = "Skala poprawiona o " + Fmt.number(Double(factor - 1) * 100, 2) + "%. Zapisz projekt."
+        Haptics.success()
+    }
+
     private func persistMeasurements() {
+        // Unsaved geometry: measurements are written together with the mesh in save().
+        guard !hasUnsavedChanges else { return }
         store?.updateMeasurements(projectID, measurements: measurements)
     }
 

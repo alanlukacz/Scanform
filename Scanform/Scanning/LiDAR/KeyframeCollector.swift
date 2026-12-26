@@ -2,23 +2,6 @@ import ARKit
 import CoreImage
 import ImageIO
 
-/// A camera image (JPEG) with its pose, intrinsics and LiDAR depth, used for texturing.
-struct Keyframe: Sendable {
-    let index: Int
-    let cameraTransform: simd_float4x4
-    /// Intrinsics already scaled to the JPEG resolution.
-    let intrinsics: simd_float3x3
-    let width: Int
-    let height: Int
-    let jpeg: Data
-    /// Depth in millimetres (0 = unknown), row-major, `depthWidth × depthHeight`.
-    let depth: [UInt16]
-    let depthWidth: Int
-    let depthHeight: Int
-    /// Angular speed at capture time, used to prefer sharp frames.
-    let motionPenalty: Float
-}
-
 /// Selects well-spaced, sharp frames during scanning and stores them compressed in memory.
 /// JPEG encoding runs on a background queue; at most one frame is in flight.
 final class KeyframeCollector {
@@ -30,6 +13,9 @@ final class KeyframeCollector {
     private var lastTransform: simd_float4x4?
     private var lastTime: TimeInterval = 0
     private var counter = 0
+    private var averageSharpness: Float = 0
+    private var rejected = 0
+    private var retry = false
 
     let maxFrames: Int
     let longSide: Int
@@ -57,6 +43,11 @@ final class KeyframeCollector {
         lock.unlock()
         lastTransform = nil
         lastTime = 0
+        lock.lock()
+        averageSharpness = 0
+        rejected = 0
+        retry = false
+        lock.unlock()
     }
 
     private var isInFlight: Bool {
@@ -68,9 +59,12 @@ final class KeyframeCollector {
     func consider(frame: ARFrame, correction: simd_float4x4 = matrix_identity_float4x4, angularSpeed: Float, linearSpeed: Float) {
         guard maxFrames > 0, !isInFlight else { return }
         let timestamp = frame.timestamp
-        guard timestamp - lastTime > 0.25, angularSpeed < 0.9, linearSpeed < 0.45 else { return }
+        lock.lock()
+        let again = retry
+        lock.unlock()
+        guard timestamp - lastTime > (again ? 0.08 : 0.25), angularSpeed < 0.9, linearSpeed < 0.45 else { return }
         let transform = frame.camera.transform
-        if let last = lastTransform {
+        if !again, let last = lastTransform {
             let moved = simd_distance(last.translation, transform.translation)
             let dot = simd_dot((-last.columns.2.xyz).safeNormalized(), (-transform.columns.2.xyz).safeNormalized())
             let rotated = acos(max(-1, min(1, dot)))
@@ -89,6 +83,8 @@ final class KeyframeCollector {
         queue.async { [weak self] in
             guard let self else { return }
             defer { self.isInFlight = false }
+            let sharpness = Self.sharpness(pixelBuffer)
+            guard self.accept(sharpness) else { return }
             guard let encoded = self.encode(pixelBuffer) else { return }
             var scaled = intrinsics
             scaled[0][0] *= encoded.scaleX
@@ -105,10 +101,46 @@ final class KeyframeCollector {
                 depth: depthCopy.values,
                 depthWidth: depthCopy.width,
                 depthHeight: depthCopy.height,
-                motionPenalty: angularSpeed
+                motionPenalty: angularSpeed,
+                sharpness: sharpness
             )
             self.insert(keyframe)
         }
+    }
+
+    /// Blurred frames are skipped and another one is taken right away (at most four times in a row).
+    private func accept(_ sharpness: Float) -> Bool {
+        lock.lock()
+        defer { lock.unlock() }
+        if averageSharpness > 0, sharpness < averageSharpness * 0.65, rejected < 4 {
+            rejected += 1
+            retry = true
+            return false
+        }
+        averageSharpness = averageSharpness == 0 ? sharpness : averageSharpness * 0.85 + sharpness * 0.15
+        rejected = 0
+        retry = false
+        return true
+    }
+
+    /// Mean absolute Laplacian of the luma plane in the middle of the image.
+    private static func sharpness(_ buffer: CVPixelBuffer) -> Float {
+        CVPixelBufferLockBaseAddress(buffer, .readOnly)
+        defer { CVPixelBufferUnlockBaseAddress(buffer, .readOnly) }
+        guard CVPixelBufferGetPlaneCount(buffer) > 0, let base = CVPixelBufferGetBaseAddressOfPlane(buffer, 0) else { return 1 }
+        let width = CVPixelBufferGetWidthOfPlane(buffer, 0), height = CVPixelBufferGetHeightOfPlane(buffer, 0)
+        let row = CVPixelBufferGetBytesPerRowOfPlane(buffer, 0)
+        guard width > 64, height > 64 else { return 1 }
+        let p = base.assumingMemoryBound(to: UInt8.self)
+        var sum = 0, count = 0
+        for y in stride(from: height / 4, to: height * 3 / 4, by: 3) {
+            for x in stride(from: width / 4, to: width * 3 / 4, by: 3) {
+                let i = y * row + x
+                sum += abs(4 * Int(p[i]) - Int(p[i - 2]) - Int(p[i + 2]) - Int(p[i - 2 * row]) - Int(p[i + 2 * row]))
+                count += 1
+            }
+        }
+        return max(0.01, Float(sum) / Float(max(1, count)))
     }
 
     private func insert(_ keyframe: Keyframe) {
@@ -132,7 +164,7 @@ final class KeyframeCollector {
                 nearest = i
             }
         }
-        if frames[nearest].motionPenalty >= keyframe.motionPenalty * 0.8 {
+        if keyframe.sharpness >= frames[nearest].sharpness * 0.95 {
             frames[nearest] = keyframe
         }
     }

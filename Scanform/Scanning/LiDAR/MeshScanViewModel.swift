@@ -1,4 +1,5 @@
 import ARKit
+import AVFoundation
 import Combine
 import RealityKit
 import SwiftUI
@@ -59,6 +60,7 @@ final class MeshScanViewModel: NSObject, ObservableObject {
     private var fusedPreview: ModelEntity?
     private var fusedAnchor: AnchorEntity?
     private var sessionStart = Date()
+    private var sessionStopped = false
     private var lastDepth = Date.distantPast
     private var depthAlertShown = false
     private var regionEntity: TargetRegionEntity?
@@ -154,6 +156,7 @@ final class MeshScanViewModel: NSObject, ObservableObject {
         timer = nil
         processingWork?.cancel()
         processingTask?.cancel()
+        setExposureLocked(false)
         arView.session.pause()
         if let memoryObserver { NotificationCenter.default.removeObserver(memoryObserver) }
         memoryObserver = nil
@@ -249,7 +252,19 @@ final class MeshScanViewModel: NSObject, ObservableObject {
         }
         segmentStart = Date()
         phase = .scanning
+        setExposureLocked(true)
         Haptics.impact()
+    }
+
+    /// Constant exposure and white balance while recording: photos of all sides match, no visible seams.
+    private func setExposureLocked(_ locked: Bool) {
+        guard let camera = ARWorldTrackingConfiguration.configurableCaptureDeviceForPrimaryCamera,
+              (try? camera.lockForConfiguration()) != nil else { return }
+        let exposure: AVCaptureDevice.ExposureMode = locked ? .locked : .continuousAutoExposure
+        let balance: AVCaptureDevice.WhiteBalanceMode = locked ? .locked : .continuousAutoWhiteBalance
+        if camera.isExposureModeSupported(exposure) { camera.exposureMode = exposure }
+        if camera.isWhiteBalanceModeSupported(balance) { camera.whiteBalanceMode = balance }
+        camera.unlockForConfiguration()
     }
 
     func pause() {
@@ -264,7 +279,10 @@ final class MeshScanViewModel: NSObject, ObservableObject {
         guard phase == .paused else { return }
         // Re-running without options keeps the world map and all anchors (needed after an
         // interruption or cancelled processing, harmless otherwise).
-        arView.session.run(configuration)
+        if sessionStopped {
+            arView.session.run(configuration)
+            sessionStopped = false
+        }
         segmentStart = Date()
         phase = .scanning
         Haptics.tap()
@@ -272,6 +290,8 @@ final class MeshScanViewModel: NSObject, ObservableObject {
 
     func restart() {
         processingWork?.cancel()
+        setExposureLocked(false)
+        sessionStopped = false
         accumulated = 0
         segmentStart = nil
         elapsed = 0
@@ -312,6 +332,7 @@ final class MeshScanViewModel: NSObject, ObservableObject {
         guard canFinish else { return }
         accumulateTime()
         arView.session.pause()
+        sessionStopped = true
         phase = .processing
         processingProgress = 0
         processingStage = "Przygotowanie…"
@@ -612,6 +633,9 @@ extension MeshScanViewModel: ARSessionDelegate {
             self.sessionFailed(error)
         }
     }
+
+    /// Without relocalisation ARKit would restart with a new origin and the scan would break in two.
+    nonisolated func sessionShouldAttemptRelocalization(_ session: ARSession) -> Bool { true }
 
     nonisolated func sessionWasInterrupted(_ session: ARSession) {
         MainActor.assumeIsolated {

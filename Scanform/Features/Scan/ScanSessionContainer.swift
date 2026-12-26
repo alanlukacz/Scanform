@@ -12,7 +12,7 @@ struct ScanSessionContainer: View {
             case .roomPlan:
                 RoomScanView()
             case .objectCapture:
-                ObjectCaptureFlowView()
+                ObjectCaptureFlowView(importDirectory: launch.importDirectory)
             }
         }
         .statusBarHidden(true)

@@ -21,11 +21,13 @@ jobs:
           xcode-version: latest-stable
 
       - name: Test silnika LiDAR (skan syntetyczny)
+        id: test
+        continue-on-error: true
         run: |
           S=Scanform
-          swiftc -O -o /tmp/fusion-test Tests/main.swift $S/Scanning/Fusion/FusionVolume.swift $S/Processing/MeshHoleFiller.swift $S/Models/ScanMesh.swift $S/Models/BoundingBox.swift $S/Core/MathExtensions.swift 2>&1 | tee build.log
+          swiftc -O -o /tmp/fusion-test Tests/main.swift Tests/Stubs.swift $S/Scanning/Fusion/FusionVolume.swift $S/Scanning/LiDAR/TargetRegion.swift $S/Models/{ScanMesh,BoundingBox}.swift $S/Core/MathExtensions.swift $S/Processing/{MeshHoleFiller,ObjectIsolation,VisibilityBuffer,Keyframe,MeshTexturer,MeshProcessor,MeshCleanup,MeshAnalyzer,ImageUtils}.swift 2>&1 | tee build.log
           /tmp/fusion-test 2>&1 | tee -a build.log | tee test.log
-          ! grep -E "^FAIL|error:" build.log
+          ! grep -E "^FAIL|error:" test.log
 
       - name: Kompilacja (bez podpisu)
         run: |
@@ -47,6 +49,10 @@ jobs:
         run: |
           echo "===== BŁĘDY KOMPILACJI ====="
           grep -E "error:" build.log | sort -u | head -100 || true
+
+      - name: Przerwij, jeśli test silnika nie przeszedł
+        if: steps.test.outcome == 'failure'
+        run: exit 1
 
       - name: Spakuj .ipa
         run: |
@@ -77,7 +83,7 @@ jobs:
         if: always()
         run: |
           mkdir -p /tmp/ci && cp build.log /tmp/ci/build.log || true
-          grep -E "error:|^FAIL|^PASS|^refine" build.log | sort -u > /tmp/ci/errors.txt || true
+          grep -E "error:|^FAIL|^PASS|^pipeline|^texture|^bracket|^disc|^sheet" build.log | sort -u > /tmp/ci/errors.txt || true
           cd /tmp/ci && git init -q && git checkout -q -b ci-logs
           git -c user.name=ci -c user.email=ci@users.noreply.github.com add -A
           git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "log ${{ github.sha }}"

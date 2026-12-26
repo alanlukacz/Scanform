@@ -1,6 +1,12 @@
 import Foundation
 import simd
 
+/// Lets raw pointers be used inside `concurrentPerform` (rows never overlap).
+struct UnsafeSendable<T>: @unchecked Sendable {
+    let pointer: T
+    init(_ pointer: T) { self.pointer = pointer }
+}
+
 /// One LiDAR depth image with its pose. Depth is in metres along the optical axis (0 = invalid).
 struct DepthFrame: Sendable {
     var depth: [Float]
@@ -44,7 +50,7 @@ final class FusionVolume {
         let volume = extent.x * extent.y * extent.z
         let minimum = cbrtf(volume / Float(maxVoxels))
         voxel = max(preferredVoxel, minimum)
-        truncation = max(0.012, voxel * 3)
+        truncation = max(0.010, voxel * 2.5)
         nx = max(8, Int((extent.x / voxel).rounded(.up)) + 1)
         ny = max(8, Int((extent.y / voxel).rounded(.up)) + 1)
         nz = max(8, Int((extent.z / voxel).rounded(.up)) + 1)
@@ -72,7 +78,9 @@ final class FusionVolume {
 
     // MARK: - Integration
 
-    func integrate(_ frame: DepthFrame, refinePose: Bool = true) {
+    func integrate(_ raw: DepthFrame, refinePose: Bool = true) {
+        var frame = raw
+        frame.depth = Self.denoise(raw)
         let weights = Self.pixelWeights(frame)
         if refinePose && integratedFrames >= 8 { alignPose(frame, weights: weights) }
 
@@ -85,7 +93,7 @@ final class FusionVolume {
         let width = frame.width, height = frame.height
         let fw = Float(width) - 0.5, fh = Float(height) - 0.5
         let fx = frame.fx, fy = frame.fy, cx = frame.cx, cy = frame.cy
-        let trunc = truncation, inverseTrunc = 1 / truncation, vox = voxel, cap = maxWeight
+        let trunc = truncation, inverseTrunc = 1 / truncation, half = truncation * 0.6, cap = maxWeight
         let nx = self.nx, ny = self.ny
         let sdf = self.sdf, weight = self.weight
 
@@ -107,8 +115,9 @@ final class FusionVolume {
                                     if w0 > 0 {
                                         let signed = depth[pixel] - distance
                                         if signed > -trunc {
-                                            // Fade out behind the surface so thin sheet metal keeps both sides.
-                                            let w = signed < -vox ? w0 * (signed + trunc) / (trunc - vox) : w0
+                                            // Fade out deep behind the surface so thin sheet metal keeps both
+                                            // sides. Fading closer to the surface would push it inwards.
+                                            let w = signed < -half ? w0 * (signed + trunc) / (trunc - half) : w0
                                             if w > 0 {
                                                 let value = min(1, signed * inverseTrunc)
                                                 let old = weight[index]
@@ -127,6 +136,51 @@ final class FusionVolume {
             }
         }
         integratedFrames += 1
+    }
+
+    /// Edge-preserving 5×5 bilateral filter.
+    static func denoise(_ frame: DepthFrame) -> [Float] {
+        let width = frame.width, height = frame.height
+        var out = frame.depth
+        let spatial: [Float] = (0..<25).map { i in
+            let dx = Float(i % 5 - 2), dy = Float(i / 5 - 2)
+            return expf(-(dx * dx + dy * dy) / 5)
+        }
+        frame.depth.withUnsafeBufferPointer { source in
+            out.withUnsafeMutableBufferPointer { target in
+                let result = UnsafeSendable(target.baseAddress!)
+                let input = UnsafeSendable(source.baseAddress!)
+                DispatchQueue.concurrentPerform(iterations: max(0, height - 4)) { row in
+                    let y = row + 2
+                    for x in 2..<(width - 2) {
+                        let center = input.pointer[y * width + x]
+                        guard center > 0 else { continue }
+                        let range = 0.008 + 0.012 * center
+                        let inverse = 1 / (range * range)
+                        var sum: Float = 0, total: Float = 0
+                        var k = 0
+                        for j in -2...2 {
+                            let line = (y + j) * width + x
+                            for i in -2...2 {
+                                let d = input.pointer[line + i]
+                                if d > 0 {
+                                    let e = d - center
+                                    let q = 1 - e * e * inverse
+                                    if q > 0 {
+                                        let w = spatial[k] * q * q
+                                        sum += d * w
+                                        total += w
+                                    }
+                                }
+                                k += 1
+                            }
+                        }
+                        if total > 0 { result.pointer[y * width + x] = sum / total }
+                    }
+                }
+            }
+        }
+        return out
     }
 
     /// Reliability of every depth pixel: confidence, viewing angle, distance; 0 at depth edges.

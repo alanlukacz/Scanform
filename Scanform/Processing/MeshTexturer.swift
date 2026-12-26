@@ -96,51 +96,77 @@ enum MeshTexturer {
         let atlasSide = perSide * cell
 
         // 1. Best keyframe per triangle.
-        var best = [Int32](repeating: -1, count: triangleCount)
-        try frames.withUnsafeBufferPointer { frameBuffer in
-            for t in 0..<triangleCount {
-                if t & 1023 == 0 {
-                    try Task.checkCancellation()
-                    progress(0.45 * Double(t) / Double(triangleCount))
-                }
-                let (a, b, c) = input.corners(t)
-                let cross = simd_cross(b - a, c - a)
-                let crossLength = simd_length(cross)
-                guard crossLength > 1e-10 else { continue }
-                let normal = cross / crossLength
-                let centroid = (a + b + c) / 3
-
-                var bestScore: Float = 0
-                var bestIndex: Int32 = -1
-                var fallbackScore: Float = 0
-                var fallbackIndex: Int32 = -1
-                for fi in 0..<frameBuffer.count {
-                    let toCamera = frameBuffer[fi].position - centroid
-                    let distance = simd_length(toCamera)
-                    guard distance > 0.05 else { continue }
-                    let cosine = simd_dot(normal, toCamera) / distance
-                    guard cosine > 0.05 else { continue }
-                    guard let qc = frameBuffer[fi].project(centroid), frameBuffer[fi].inside(qc, margin: 2) else { continue }
-                    let relaxed = cosine / distance
-                    if relaxed > fallbackScore {
-                        fallbackScore = relaxed
-                        fallbackIndex = Int32(fi)
-                    }
-                    guard cosine > 0.25, frameBuffer[fi].visible(qc),
-                          let qa = frameBuffer[fi].project(a), frameBuffer[fi].inside(qa, margin: 1),
-                          let qb = frameBuffer[fi].project(b), frameBuffer[fi].inside(qb, margin: 1),
-                          let qcc = frameBuffer[fi].project(c), frameBuffer[fi].inside(qcc, margin: 1) else { continue }
-                    let rx = (qc.x - frameBuffer[fi].cx) / (frameBuffer[fi].width * 0.5)
-                    let ry = (qc.y - frameBuffer[fi].cy) / (frameBuffer[fi].height * 0.5)
-                    let centerWeight = 1 - 0.35 * min(1, rx * rx + ry * ry)
-                    let score = cosine * cosine * centerWeight / max(distance, 0.15) / (1 + frameBuffer[fi].penalty)
-                    if score > bestScore {
-                        bestScore = score
-                        bestIndex = Int32(fi)
-                    }
-                }
-                best[t] = bestIndex >= 0 ? bestIndex : fallbackIndex
+        let sharpValues = keyframes.map { $0.sharpness }.sorted()
+        let typicalSharpness = sharpValues[sharpValues.count / 2]
+        let sharpness = keyframes.map { max(0.3, min(1.3, $0.sharpness / max(typicalSharpness, 0.001))) }
+        // The model's own z-buffer catches self-occlusion that the coarse depth map misses.
+        var buffers: [VisibilityBuffer] = []
+        if triangleCount * frames.count < 80_000_000 {
+            buffers.reserveCapacity(frames.count)
+            for (index, frame) in frames.enumerated() {
+                try Task.checkCancellation()
+                buffers.append(VisibilityBuffer(mesh: input, projector: frame))
+                progress(0.15 * Double(index) / Double(frames.count))
             }
+        }
+
+        /// Quality of a photo for a triangle; 0 when it cannot be used.
+        func score(_ t: Int, _ fi: Int, normal: SIMD3<Float>, centroid: SIMD3<Float>) -> Float {
+            let frame = frames[fi]
+            let toCamera = frame.position - centroid
+            let distance = simd_length(toCamera)
+            guard distance > 0.05 else { return 0 }
+            let cosine = simd_dot(normal, toCamera) / distance
+            guard cosine > 0.2, let q = frame.project(centroid), frame.inside(q, margin: 2) else { return 0 }
+            let (a, b, c) = input.corners(t)
+            guard let qa = frame.project(a), frame.inside(qa, margin: 1),
+                  let qb = frame.project(b), frame.inside(qb, margin: 1),
+                  let qc = frame.project(c), frame.inside(qc, margin: 1) else { return 0 }
+            guard frame.visible(q), buffers.isEmpty || buffers[fi].isVisible(q) else { return 0 }
+            let rx = (q.x - frame.cx) / (frame.width * 0.5)
+            let ry = (q.y - frame.cy) / (frame.height * 0.5)
+            let centerWeight = 1 - 0.35 * min(1, rx * rx + ry * ry)
+            return cosine * cosine * centerWeight * sharpness[fi] / max(distance, 0.15) / (1 + frame.penalty)
+        }
+
+        var best = [Int32](repeating: -1, count: triangleCount)
+        var bestScores = [Float](repeating: 0, count: triangleCount)
+        var normals = [SIMD3<Float>](repeating: .zero, count: triangleCount)
+        for t in 0..<triangleCount {
+            if t & 1023 == 0 {
+                try Task.checkCancellation()
+                progress(0.15 + 0.3 * Double(t) / Double(triangleCount))
+            }
+            normals[t] = input.faceNormal(t)
+            let centroid = input.centroid(t)
+            for fi in 0..<frames.count {
+                let value = score(t, fi, normal: normals[t], centroid: centroid)
+                if value > bestScores[t] {
+                    bestScores[t] = value
+                    best[t] = Int32(fi)
+                }
+            }
+        }
+
+        // Neighbouring triangles prefer the same photo (fewer seams) and unseen ones borrow a neighbour's.
+        let neighbours = triangleNeighbours(input)
+        for _ in 0..<6 {
+            try Task.checkCancellation()
+            var changed = 0
+            for t in 0..<triangleCount {
+                let around = (neighbours[t * 3], neighbours[t * 3 + 1], neighbours[t * 3 + 2])
+                let la = around.0 >= 0 ? best[Int(around.0)] : -1
+                let lb = around.1 >= 0 ? best[Int(around.1)] : -1
+                let lc = around.2 >= 0 ? best[Int(around.2)] : -1
+                let majority: Int32 = (la >= 0 && (la == lb || la == lc)) ? la : ((lb >= 0 && lb == lc) ? lb : -1)
+                guard majority >= 0, majority != best[t] else { continue }
+                let value = score(t, Int(majority), normal: normals[t], centroid: input.centroid(t))
+                if value > bestScores[t] * 0.5 {
+                    best[t] = majority
+                    changed += 1
+                }
+            }
+            if changed == 0 { break }
         }
 
         // 2. Group triangles by keyframe so every JPEG is decoded only once.
@@ -163,6 +189,8 @@ enum MeshTexturer {
 
         // 3. Fill texels.
         var processed = 0
+        var textureSum = SIMD3<Float>(repeating: 0)
+        var textureCount: Float = 0
         for (frameIndex, bucket) in buckets.enumerated() where !bucket.isEmpty {
             try Task.checkCancellation()
             guard let image = ImageCoding.decode(keyframes[frameIndex].jpeg) else {
@@ -186,15 +214,18 @@ enum MeshTexturer {
                     }
                     atlas.set(origin.x + texel.dx, origin.y + texel.dy, color)
                 }
+                textureSum += atlas.get(origin.x, origin.y + (t & 1 == 0 ? 0 : cell - 1))
+                textureCount += 1
             }
             processed += bucket.count
             progress(0.45 + 0.5 * Double(processed) / Double(triangleCount))
         }
+        let average = textureCount > 0 ? textureSum / textureCount : neutral
         for triangle in untextured {
             let t = Int(triangle)
             let origin = cellOrigin(t)
             for texel in templates[t & 1] {
-                atlas.set(origin.x + texel.dx, origin.y + texel.dy, neutral)
+                atlas.set(origin.x + texel.dx, origin.y + texel.dy, average)
             }
         }
 
@@ -218,6 +249,7 @@ enum MeshTexturer {
                 colorCounts[vertex] += 1
             }
         }
+        // Surfaces no photo saw take the average colour of the object instead of flat grey.
         output.colors = (0..<input.vertexCount).map { i in
             colorCounts[i] > 0 ? colorSums[i] / (colorCounts[i] * 255) : SIMD3<Float>(repeating: 0.6)
         }
@@ -226,6 +258,23 @@ enum MeshTexturer {
         guard let jpeg = ImageCoding.jpegData(from: atlas, quality: 0.95) else { return nil }
         progress(1)
         return Result(mesh: output, jpeg: jpeg)
+    }
+
+    /// Triangle on the other side of each edge (−1 at borders).
+    static func triangleNeighbours(_ mesh: ScanMesh) -> [Int32] {
+        var result = [Int32](repeating: -1, count: mesh.indices.count)
+        var open = [UInt64: Int32](minimumCapacity: mesh.indices.count / 2)
+        for corner in 0..<(mesh.triangleCount * 3) {
+            let t = corner / 3, k = corner % 3
+            let key = edgeKey(mesh.indices[corner], mesh.indices[t * 3 + (k + 1) % 3])
+            if let other = open.removeValue(forKey: key) {
+                result[corner] = other / 3
+                result[Int(other)] = Int32(t)
+            } else {
+                open[key] = Int32(corner)
+            }
+        }
+        return result
     }
 
     /// Pixel positions (relative to the cell) of the three UV corners of a triangle half.

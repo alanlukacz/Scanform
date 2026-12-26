@@ -4,10 +4,14 @@ import SwiftUI
 #if !targetEnvironment(simulator)
 /// Guided Object Capture (photogrammetry) flow.
 struct ObjectCaptureFlowView: View {
-    @StateObject private var model = ObjectCaptureViewModel()
+    @StateObject private var model: ObjectCaptureViewModel
     @EnvironmentObject private var router: AppRouter
     @EnvironmentObject private var store: ProjectStore
     @State private var confirmExit = false
+
+    init(importDirectory: URL? = nil) {
+        _model = StateObject(wrappedValue: ObjectCaptureViewModel(importDirectory: importDirectory))
+    }
 
     var body: some View {
         ZStack {
@@ -162,6 +166,7 @@ struct ObjectCaptureFlowView: View {
 }
 #else
 struct ObjectCaptureFlowView: View {
+    var importDirectory: URL? = nil
     @EnvironmentObject private var router: AppRouter
 
     var body: some View {

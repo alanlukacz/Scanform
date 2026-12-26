@@ -149,6 +149,20 @@ struct ExportSheet: View {
             zUp = settings.exportZUp
             center = settings.exportCenterModel
             includeColors = settings.exportIncludeColors
+            if format == .stl {
+                scale = .millimeters
+                zUp = true
+            }
+        }
+        .onChange(of: format) { _, newFormat in
+            // Slicers read STL numbers as millimetres with Z up.
+            if newFormat == .stl {
+                scale = .millimeters
+                zUp = true
+            } else {
+                scale = settings.exportScale
+                zUp = settings.exportZUp
+            }
         }
         .sheet(item: $shareItem) { item in
             ShareSheet(items: item.urls)

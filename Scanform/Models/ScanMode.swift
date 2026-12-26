@@ -56,7 +56,7 @@ enum ScanMode: String, Codable, CaseIterable, Identifiable, Sendable {
     /// Distance range (m) at which the LiDAR mesh is most accurate for this mode.
     var recommendedDistance: ClosedRange<Float> {
         switch self {
-        case .object: return 0.25...1.3
+        case .object: return 0.2...0.8
         case .room: return 0.7...4.5
         case .space: return 0.7...5.0
         case .custom: return 0.25...5.0
@@ -238,4 +238,6 @@ struct ScanLaunch: Identifiable, Sendable {
     var mode: ScanMode
     var method: CaptureMethod
     var options: MeshScanOptions
+    /// Folder with photos picked from the library (Object Capture without live capture).
+    var importDirectory: URL? = nil
 }

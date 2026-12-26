@@ -1,3 +1,4 @@
+import PhotosUI
 import SwiftUI
 
 /// SCAN tab: choose a mode and method, adjust custom settings and start a session.
@@ -15,6 +16,9 @@ struct ScanHubView: View {
     @State private var blocked: PreflightResult? = nil
     @State private var warningMessage: String? = nil
     @State private var pendingLaunch: ScanLaunch? = nil
+    @State private var pickedMedia: [PhotosPickerItem] = []
+    @State private var importProgress: Double? = nil
+    @State private var importError: String? = nil
 
     var body: some View {
         NavigationStack {
@@ -54,6 +58,8 @@ struct ScanHubView: View {
                     .buttonStyle(PrimaryButtonStyle())
                     .disabled(!device.hasLiDAR || isChecking)
                     .opacity(device.hasLiDAR ? 1 : 0.5)
+
+                    if mode == .object, device.supportsObjectCapture { importSection }
                 }
                 .padding(.horizontal, 20)
                 .padding(.bottom, 32)
@@ -63,6 +69,15 @@ struct ScanHubView: View {
             .toolbar(.hidden, for: .navigationBar)
         }
         .onAppear(perform: applyPreselection)
+        .onChange(of: pickedMedia) { _, items in
+            guard !items.isEmpty else { return }
+            Task { await importMedia(items) }
+        }
+        .alert("Import nie powiódł się", isPresented: Binding(get: { importError != nil }, set: { if !$0 { importError = nil } })) {
+            Button("OK", role: .cancel) {}
+        } message: {
+            Text(importError ?? "")
+        }
         .onChange(of: router.preselectedMode) { _, _ in applyPreselection() }
         .onChange(of: mode) { _, newMode in
             if !newMode.supportedMethods.contains(method) { method = newMode.defaultMethod }
@@ -88,6 +103,42 @@ struct ScanHubView: View {
     }
 
     // MARK: Sections
+
+    private var importSection: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            if let importProgress {
+                ProgressView(value: importProgress) {
+                    Text("Wczytywanie zdjęć i filmów…").font(.system(size: 13))
+                }
+                .tint(Theme.accent)
+            } else {
+                PhotosPicker(selection: $pickedMedia, maxSelectionCount: 200, matching: .any(of: [.images, .videos])) {
+                    Label("Model ze zdjęć lub filmu z galerii", systemImage: "photo.on.rectangle.angled")
+                        .font(.system(size: 15, weight: .semibold))
+                        .foregroundStyle(.white)
+                        .frame(maxWidth: .infinity, minHeight: 48)
+                        .background(RoundedRectangle(cornerRadius: 14, style: .continuous).fill(Theme.surfaceElevated))
+                }
+                Text("Wybierz 40–100 zdjęć części z każdej strony albo film, na którym powoli ją obchodzisz.")
+                    .font(.system(size: 12))
+                    .foregroundStyle(Theme.textSecondary)
+            }
+        }
+    }
+
+    private func importMedia(_ items: [PhotosPickerItem]) async {
+        importProgress = 0
+        defer {
+            importProgress = nil
+            pickedMedia = []
+        }
+        do {
+            let folder = try await MediaImporter.importItems(items) { importProgress = $0 }
+            router.startScan(ScanLaunch(mode: .object, method: .objectCapture, options: MeshScanOptions.make(mode: .object, settings: settings, device: device), importDirectory: folder))
+        } catch {
+            importError = error.localizedDescription
+        }
+    }
 
     private var modeGrid: some View {
         VStack(alignment: .leading, spacing: 12) {
