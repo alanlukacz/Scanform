@@ -1,0 +1,23 @@
+bracket refine=no drift=1 noise=sensor: mean 3.99 mm, p95 8.51 mm, 46954 tris, 5 ms/frame, extract 33 ms
+bracket refine=yes drift=0 noise=white: mean 0.69 mm, p95 1.51 mm, 47660 tris, 8 ms/frame, extract 33 ms
+bracket refine=yes drift=1 noise=sensor: mean 0.78 mm, p95 1.49 mm, 46192 tris, 7 ms/frame, extract 31 ms
+disc refine=yes drift=1 noise=sensor: mean 0.73 mm, p95 1.70 mm, 47046 tris, 11 ms/frame, extract 31 ms
+PASS box: covers the whole part
+PASS box: not oversized
+PASS fusion: 3 mm sheet metal < 1.5 mm
+PASS fusion: brake disc < 1.2 mm
+PASS fusion: drift correction at least 3x better
+PASS fusion: mean error < 1 mm (white noise)
+PASS fusion: mean error < 1 mm with drift and sensor-like noise
+PASS fusion: triangles face outward
+PASS holes: cube closed
+PASS holes: volume is 1
+PASS pipeline: mean error < 1 mm
+PASS pipeline: size within 4 mm
+PASS print: closing holes leaves < 0.1% open edges
+PASS seams: joined model is closed
+PASS texture: background bleeding < 2%
+PASS texture: present and matches the part
+pipeline: 36768 triangles, mean error 0.71 mm, size 223.1 x 158.2 x 142.8 mm (true 220 x 160 x 140), 0 holes, 0.7 s
+sheet refine=yes drift=0 noise=sensor: mean 1.05 mm, p95 2.25 mm, 37870 tris, 9 ms/frame, extract 21 ms
+texture: mean colour error 0.019, wrong 0.65%
