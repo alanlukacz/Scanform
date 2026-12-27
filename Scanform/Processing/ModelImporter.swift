@@ -113,6 +113,7 @@ enum ModelImporter {
             if jpeg == nil { output.cornerUVs = [] }
         }
         if output.normals.count != output.positions.count { output.recomputeNormals() }
+        MeshWelding.joinSeams(&output)
         return ImportedModel(mesh: output, textureJPEG: jpeg)
     }
 }

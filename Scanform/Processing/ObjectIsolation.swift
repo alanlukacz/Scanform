@@ -31,7 +31,9 @@ enum ObjectIsolation {
             if removeGround {
                 let height = c.y - ground
                 if height < 0.003 { continue }
-                if height < 0.007 && mesh.faceNormal(t).y > 0.8 { continue }
+                // Where the part touches the table the sensor sees a small ramp instead of a sharp
+                // corner; leaving it would enlarge the overall dimensions by a few millimetres.
+                if height < 0.008 && mesh.faceNormal(t).y > 0.3 { continue }
             }
             keep[t] = true
         }

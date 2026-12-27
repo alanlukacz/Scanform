@@ -48,6 +48,34 @@ enum MeshWelding {
         return compactUnused(out)
     }
 
+    /// Joins vertices duplicated along texture seams (identical position). Texture coordinates are
+    /// stored per corner, so they are not affected; without this every seam would look like a hole.
+    static func joinSeams(_ mesh: inout ScanMesh) {
+        var map = [SIMD3<Float>: UInt32](minimumCapacity: mesh.vertexCount)
+        var remap = [UInt32](repeating: 0, count: mesh.vertexCount)
+        var positions: [SIMD3<Float>] = []
+        var normals: [SIMD3<Float>] = []
+        var colors: [SIMD3<Float>] = []
+        let withNormals = mesh.hasNormals, withColors = mesh.hasColors
+        for i in 0..<mesh.vertexCount {
+            let p = mesh.positions[i]
+            if let index = map[p] {
+                remap[i] = index
+                if withNormals { normals[Int(index)] += mesh.normals[i] }
+            } else {
+                map[p] = UInt32(positions.count)
+                remap[i] = UInt32(positions.count)
+                positions.append(p)
+                if withNormals { normals.append(mesh.normals[i]) }
+                if withColors { colors.append(mesh.colors[i]) }
+            }
+        }
+        mesh.positions = positions
+        mesh.normals = normals.map { $0.safeNormalized() }
+        mesh.colors = colors
+        mesh.indices = mesh.indices.map { remap[Int($0)] }
+    }
+
     /// Drops vertices that are not referenced by any triangle.
     static func compactUnused(_ mesh: ScanMesh) -> ScanMesh {
         mesh.keepingTriangles([Bool](repeating: true, count: mesh.triangleCount))

@@ -96,27 +96,15 @@ Scanform/
   Features/       ekrany: Home, Scan, Projects, Editor, Settings
 ```
 
-## Status weryfikacji – przeczytaj
+## Status weryfikacji
 
-Kod powstał w środowisku bez macOS i Xcode. **Nie został jeszcze skompilowany ani uruchomiony na iPhonie.** Sprawdzono:
-
-- **Składnię** wszystkich 60 plików Swift parserem tree-sitter: 0 błędów.
-- **Zgodność API Apple**: niepewne miejsca (Object Capture, RoomPlan, SceneKit) porównano z aktualną dokumentacją Apple.
-- **Formaty eksportu** przez wierne odtworzenie zapisu w Pythonie:
-  - USDZ przechodzi wszystkie 30 walidatorów Pixar USD 26.11, w tym pakiet USDZ, wyrównanie 64 B i powiązanie materiału.
-  - PLY, STL i OBJ poprawnie wczytuje biblioteka trimesh.
-  - Mapowanie UV atlasu tekstury zostało sprawdzone.
-
-Przy pierwszej kompilacji mogą pojawić się drobne błędy typów lub ostrzeżenia o współbieżności. Wklej je, a poprawię. **Na urządzeniu warto sprawdzić:**
-
-1. Kolejne przejście / odwrócenie obiektu w Object Capture. Na niektórych wersjach iOS sesja może wymagać pauzy przed `beginNewScanPass`.
-2. Teksturę edytowanych modeli z Object Capture (orientacja UV z Model I/O).
-3. Wydajność przetwarzania bardzo dużych skanów Space na iPhonie 12 Pro.
-4. Wygląd tekstury w AR Quick Look (USDZ).
+- Aplikacja kompiluje się w Xcode na GitHub Actions przy każdej zmianie.
+- Silnik skanowania części jest przy każdej kompilacji testowany na wirtualnych skanach (`Tests/`): uchwyt, tarcza hamulcowa i blacha 3 mm, z szumem czujnika i dryfem śledzenia. Średni błąd: ok. 0,7–1 mm; wymiary całkowite z dokładnością do 4 mm.
+- To wyniki symulacji. Na prawdziwym telefonie błąd będzie większy i zależy od materiału, światła i sposobu obchodzenia części. Do dokładnych wymiarów użyj kalibracji suwmiarką w narzędziu „Mierz”.
 
 ## Ograniczenia
 
-- Siatka ARKit ma rozdzielczość rzędu 1–3 cm. Do małych przedmiotów i części samochodowych zalecana jest metoda **Object Capture**, która daje znacznie więcej szczegółów.
+- Object Scan składa model z surowej głębi LiDAR (siatka 2–4 mm); gwinty i drobne krawędzie poniżej tej wielkości się nie odwzorują. Najwięcej detali daje **Object Capture**, a w pozostałych trybach siatka ARKit ma 1–3 cm.
 - Tekstura LiDAR pochodzi z wielu klatek, więc między fragmentami mogą być widoczne różnice jasności.
 - SceneKit (edytor) jest w iOS 26 oznaczony przez Apple jako „deprecated”, ale nadal działa. Docelowo podgląd można przenieść na RealityKit.
 - Pomiar objętości jest dokładny tylko dla siatek zamkniętych lub otwartych wyłącznie od podłoża. W pozostałych przypadkach jest oznaczony jako szacowany.

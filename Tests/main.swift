@@ -116,6 +116,13 @@ cube.indices = [4,7,6, 4,6,5, 0,4,5, 0,5,1, 3,2,6, 3,6,7, 0,3,7, 0,7,4, 1,5,6, 1
 check("holes: cube closed", MeshHoleFiller.fill(&cube) == 1 && MeshAnalyzer.analyze(cube).isWatertight)
 check("holes: volume is 1", abs(cube.enclosedVolume(baseY: -5) - 1) < 0.001)
 
+var split = cube // every triangle with its own vertices, like a textured model with seams everywhere
+split.positions = cube.indices.map { cube.positions[Int($0)] }
+split.normals = []
+split.indices = (0..<UInt32(split.positions.count)).map { $0 }
+MeshWelding.joinSeams(&split)
+check("seams: joined model is closed", MeshAnalyzer.analyze(split).isWatertight)
+
 // 3. Whole pipeline: automatic box → fusion → ground removal → clean-up → texture
 func paint(_ p: SIMD3<Float>) -> SIMD3<Float> { SIMD3<Float>(0.5 + 0.35 * sinf(p.x * 35), 0.5 + 0.35 * sinf(p.y * 45 + 1), 0.5 + 0.35 * sinf(p.z * 40 + 2)) }
 func photo(_ cam: simd_float4x4, _ index: Int) -> Keyframe {
@@ -161,7 +168,7 @@ if let region = TargetRegion.fit(hit: [0.04, 0.13, 0], cameraTransform: first.ca
     let size = output.analysis.size
     print(String(format: "pipeline: %d triangles, mean error %.2f mm, size %.1f x %.1f x %.1f mm (true 220 x 160 x 140), %d holes, %.1f s", output.mesh.triangleCount, mean * 1000, size.x * 1000, size.y * 1000, size.z * 1000, output.analysis.holeCount, Date().timeIntervalSince(start)))
     check("pipeline: mean error < 1 mm", mean < 0.001)
-    check("pipeline: size within 5 mm", abs(size.x - 0.22) < 0.005 && abs(size.y - 0.16) < 0.006 && abs(size.z - 0.14) < 0.005)
+    check("pipeline: size within 4 mm", abs(size.x - 0.22) < 0.004 && abs(size.y - 0.16) < 0.004 && abs(size.z - 0.14) < 0.004)
     var colour: Float = 0, bad = 0
     for (i, c) in output.mesh.colors.enumerated() { let d = simd_length(c - paint(output.mesh.positions[i])); colour += d; if d > 0.4 { bad += 1 } }
     colour /= Float(max(1, output.mesh.colors.count))

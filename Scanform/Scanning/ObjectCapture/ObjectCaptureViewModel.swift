@@ -1,6 +1,7 @@
 #if !targetEnvironment(simulator)
 import Foundation
 import RealityKit
+import simd
 import SwiftUI
 import UIKit
 
@@ -260,8 +261,17 @@ final class ObjectCaptureViewModel: ObservableObject {
             let imported = try await Task.detached(priority: .userInitiated) { () throws -> ImportedModel in
                 try ModelImporter.importModel(at: url)
             }.value
-            let mesh = imported.mesh
-            let analysis = await Task.detached(priority: .userInitiated) { MeshAnalyzer.analyze(mesh) }.value
+            var mesh = imported.mesh
+            // Model I/O ignores the unit stored in the file; RealityKit honours it, so its size is the reference.
+            if let reference = try? Entity.load(contentsOf: url) {
+                let expected = simd_length(reference.visualBounds(relativeTo: nil).extents)
+                let actual = mesh.bounds().diagonal
+                if expected > 0.001, actual > 0, abs(expected / actual - 1) > 0.05 {
+                    let factor = expected / actual
+                    mesh.positions = mesh.positions.map { $0 * factor }
+                }
+            }
+            let analysis = await Task.detached(priority: .userInitiated) { [mesh] in MeshAnalyzer.analyze(mesh) }.value
             let result = ScanResult(
                 name: ScanProject.defaultName(for: .object),
                 mode: .object,

@@ -12,25 +12,40 @@ enum MeshHoleFiller {
         for t in 0..<mesh.triangleCount {
             for k in 0..<3 { directed[key(mesh.indices[t * 3 + k], mesh.indices[t * 3 + (k + 1) % 3])] = t * 3 + k }
         }
-        var next: [UInt32: UInt32] = [:]
-        var corner: [UInt32: Int] = [:]
+        var next: [UInt32: [UInt32]] = [:]
+        var corner: [UInt64: Int] = [:]
         for (edge, c) in directed {
             let a = UInt32(truncatingIfNeeded: edge >> 32), b = UInt32(truncatingIfNeeded: edge)
             if directed[key(b, a)] == nil {
-                next[a] = b
-                corner[a] = c
+                next[a, default: []].append(b)
+                corner[edge] = c
+            }
+        }
+        // Ragged borders touch themselves in single vertices, so a walk is cut into simple loops
+        // every time it returns to a vertex already on the path.
+        var loops: [[UInt32]] = []
+        for start in next.keys.sorted() {
+            while let first = next[start]?.popLast() {
+                var path = [start]
+                var place: [UInt32: Int] = [start: 0]
+                var node = first
+                while true {
+                    if let index = place[node] {
+                        let loop = Array(path[index...])
+                        if loop.count >= 3 { loops.append(loop) }
+                        for v in path[(index + 1)...] { place[v] = nil }
+                        path.removeSubrange((index + 1)...)
+                    } else {
+                        place[node] = path.count
+                        path.append(node)
+                    }
+                    guard let following = next[node]?.popLast() else { break }
+                    node = following
+                }
             }
         }
         var closed = 0
-        for start in next.keys.sorted() {
-            guard next[start] != nil else { continue }
-            var loop: [UInt32] = []
-            var node = start
-            while let following = next.removeValue(forKey: node) {
-                loop.append(node)
-                node = following
-            }
-            guard node == start, loop.count >= 3 else { continue }
+        for loop in loops {
             var perimeter: Float = 0
             var center = SIMD3<Float>(repeating: 0)
             var color = SIMD3<Float>(repeating: 0)
@@ -51,7 +66,7 @@ enum MeshHoleFiller {
                 mesh.indices.append(a)
                 mesh.indices.append(middle)
                 if withUVs {
-                    let uv = mesh.cornerUVs[corner[a] ?? 0]
+                    let uv = mesh.cornerUVs[corner[key(a, b)] ?? 0]
                     mesh.cornerUVs.append(uv); mesh.cornerUVs.append(uv); mesh.cornerUVs.append(uv)
                 }
             }
